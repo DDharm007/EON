@@ -1,0 +1,221 @@
+import { CharacterDefinition } from '../types';
+
+/**
+ * Earliest ape-like human ancestors: start with ONLY TWO founding agents (Kai & Ara),
+ * with zero tools, zero clothing, and zero controlled fire.
+ */
+export const FOUNDING_PAIR: readonly CharacterDefinition[] = [
+  {
+    id: 'kai',
+    code: 'HOM-01',
+    name: 'Kai',
+    sex: 'male',
+    spawnTile: { x: 21, y: 23 },
+    walkSpeed: 50,
+    runSpeed: 86,
+    personality: {
+      archetype: 'Curious Forager',
+      summary: 'Broad-shouldered early hominin drawn to loose flint stones, wild fruit, and guarding the pair.',
+      curiosityWeight: 1.45,
+      socialWeight: 1.35,
+      laborWeight: 1.3,
+      cautionWeight: 0.9,
+      experimentWeight: 1.4,
+      cooperationWeight: 1.25,
+    },
+    visual: {
+      build: 'strong',
+      hairStyle: 'shaggy',
+      heightOffset: 1,
+      shoulderExtra: 2,
+      hasBeard: true,
+      animSpeedMultiplier: 1.0,
+    },
+    initialNeeds: {
+      hunger: 34,
+      energy: 86,
+      safety: 74,
+      social: 46,
+      curiosity: 66,
+    },
+  },
+  {
+    id: 'ara',
+    code: 'HOM-02',
+    name: 'Ara',
+    sex: 'female',
+    spawnTile: { x: 25, y: 23 },
+    walkSpeed: 52,
+    runSpeed: 90,
+    personality: {
+      archetype: 'Observant Gatherer',
+      summary: 'Agile climbing hominin attuned to wild roots, berries, predator movement, and pair bonding.',
+      curiosityWeight: 1.25,
+      socialWeight: 1.5,
+      laborWeight: 1.2,
+      cautionWeight: 1.15,
+      experimentWeight: 1.25,
+      cooperationWeight: 1.55,
+    },
+    visual: {
+      build: 'athletic',
+      hairStyle: 'messy',
+      heightOffset: -1,
+      shoulderExtra: 0,
+      animSpeedMultiplier: 1.06,
+    },
+    initialNeeds: {
+      hunger: 32,
+      energy: 88,
+      safety: 76,
+      social: 44,
+      curiosity: 60,
+    },
+  },
+];
+
+/**
+ * Gen-2+ offspring templates spawned dynamically when the founding pair reproduces.
+ */
+export const OFFSPRING_TEMPLATES: readonly CharacterDefinition[] = [
+  {
+    id: 'taru',
+    code: 'HOM-03',
+    name: 'Taru',
+    sex: 'male',
+    spawnTile: { x: 23, y: 23 },
+    walkSpeed: 51,
+    runSpeed: 88,
+    personality: {
+      archetype: 'Keen Stone-Knapper',
+      summary: 'Born in the wild valley; experiments eagerly with sharp flint stones and watches prey trails.',
+      curiosityWeight: 1.5,
+      socialWeight: 1.1,
+      laborWeight: 1.35,
+      cautionWeight: 0.95,
+      experimentWeight: 1.6,
+      cooperationWeight: 1.15,
+    },
+    visual: {
+      build: 'medium',
+      hairStyle: 'rough_beard',
+      heightOffset: 0,
+      shoulderExtra: 1,
+      animSpeedMultiplier: 1.04,
+    },
+    initialNeeds: {
+      hunger: 26,
+      energy: 90,
+      safety: 80,
+      social: 68,
+      curiosity: 74,
+    },
+  },
+  {
+    id: 'nala',
+    code: 'HOM-04',
+    name: 'Nala',
+    sex: 'female',
+    spawnTile: { x: 24, y: 22 },
+    walkSpeed: 53,
+    runSpeed: 91,
+    personality: {
+      archetype: 'Nimble Climber',
+      summary: 'Quick-eyed offspring who spots wild fruits, roots, and approaching predators early.',
+      curiosityWeight: 1.3,
+      socialWeight: 1.4,
+      laborWeight: 1.15,
+      cautionWeight: 1.25,
+      experimentWeight: 1.15,
+      cooperationWeight: 1.45,
+    },
+    visual: {
+      build: 'lean',
+      hairStyle: 'braided',
+      heightOffset: -1,
+      shoulderExtra: 0,
+      animSpeedMultiplier: 1.1,
+    },
+    initialNeeds: {
+      hunger: 24,
+      energy: 92,
+      safety: 82,
+      social: 70,
+      curiosity: 66,
+    },
+  },
+  {
+    id: 'koda',
+    code: 'HOM-05',
+    name: 'Koda',
+    sex: 'male',
+    spawnTile: { x: 22, y: 22 },
+    walkSpeed: 49,
+    runSpeed: 84,
+    personality: {
+      archetype: 'Sturdy Defender',
+      summary: 'Broad-chested young hominin quick to brandish chipped stone against prowling beasts.',
+      curiosityWeight: 1.1,
+      socialWeight: 1.0,
+      laborWeight: 1.5,
+      cautionWeight: 0.85,
+      experimentWeight: 1.2,
+      cooperationWeight: 1.25,
+    },
+    visual: {
+      build: 'strong',
+      hairStyle: 'ponytail',
+      heightOffset: 1,
+      shoulderExtra: 2,
+      animSpeedMultiplier: 0.96,
+    },
+    initialNeeds: {
+      hunger: 28,
+      energy: 90,
+      safety: 84,
+      social: 66,
+      curiosity: 58,
+    },
+  },
+  {
+    id: 'zuri',
+    code: 'HOM-06',
+    name: 'Zuri',
+    sex: 'female',
+    spawnTile: { x: 26, y: 22 },
+    walkSpeed: 52,
+    runSpeed: 89,
+    personality: {
+      archetype: 'Curious Tracker',
+      summary: 'Watches insects, nuts, and animal tracks closely while keeping close to the cave mouth.',
+      curiosityWeight: 1.45,
+      socialWeight: 1.3,
+      laborWeight: 1.2,
+      cautionWeight: 1.1,
+      experimentWeight: 1.45,
+      cooperationWeight: 1.35,
+    },
+    visual: {
+      build: 'medium',
+      hairStyle: 'cropped_pouch',
+      heightOffset: 0,
+      shoulderExtra: 0,
+      animSpeedMultiplier: 1.05,
+    },
+    initialNeeds: {
+      hunger: 25,
+      energy: 90,
+      safety: 80,
+      social: 72,
+      curiosity: 70,
+    },
+  },
+];
+
+export const ALL_CHARACTER_TEMPLATES: readonly CharacterDefinition[] = [
+  ...FOUNDING_PAIR,
+  ...OFFSPRING_TEMPLATES,
+];
+
+// Alias kept for texture pre-baking in CharacterSpriteGenerator
+export const CHARACTER_DEFINITIONS = ALL_CHARACTER_TEMPLATES;
