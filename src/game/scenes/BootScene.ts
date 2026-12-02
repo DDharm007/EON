@@ -52,6 +52,30 @@ export class BootScene extends Phaser.Scene {
       });
     }
 
+    if (!this.anims.exists('bird_fly')) {
+      this.anims.create({
+        key: 'bird_fly',
+        frames: [
+          { key: 'fx_bird', frame: 0 },
+          { key: 'fx_bird', frame: 1 },
+        ],
+        frameRate: 5,
+        repeat: -1,
+      });
+    }
+
+    if (!this.anims.exists('insect_flutter')) {
+      this.anims.create({
+        key: 'insect_flutter',
+        frames: [
+          { key: 'fx_insect', frame: 0 },
+          { key: 'fx_insect', frame: 1 },
+        ],
+        frameRate: 9,
+        repeat: -1,
+      });
+    }
+
     this.scene.start('WorldScene');
   }
 }

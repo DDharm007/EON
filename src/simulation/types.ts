@@ -48,14 +48,37 @@ export type BodyPosture =
 
 export type CarriedItemType =
   | 'stone'
+  | 'flint'
   | 'stone_tool'
   | 'branch'
+  | 'leaves'
+  | 'mud'
+  | 'reeds'
+  | 'bone'
   | 'berry'
+  | 'fruit'
   | 'root'
   | 'nut'
+  | 'mushroom'
   | 'meat'
   | 'body'
   | null;
+
+export type BiomeType =
+  | 'horizon'
+  | 'dense_forest'
+  | 'open_grassland'
+  | 'forest_clearing'
+  | 'woodland_clearing'
+  | 'rocky_terrain'
+  | 'rocky_hills'
+  | 'river_system'
+  | 'lake_pond'
+  | 'shallow_crossing'
+  | 'muddy_riverbank'
+  | 'bushland'
+  | 'cave_entrance'
+  | 'cave_interior';
 
 export type TileType =
   | 'HORIZON'
@@ -65,28 +88,51 @@ export type TileType =
   | 'CAVE_SHADOW_FLOOR'
   | 'DIRT_PATH'
   | 'GRASS'
+  | 'DENSE_FOREST'
+  | 'GRASSLAND'
+  | 'BUSHLAND'
+  | 'ROCKY_GROUND'
+  | 'ROCKY_HILL'
+  | 'MUD_BANK'
   | 'SHORE'
+  | 'SHALLOW_WATER'
   | 'WATER';
 
 export type WorldObjectKind =
   | 'campfire'
   | 'sleeping_area'
   | 'leaf_shelter'
+  | 'cave_shelter'
   | 'storage_area'
   | 'stone'
+  | 'flint_deposit'
+  | 'large_rock'
   | 'branch'
+  | 'fallen_log'
+  | 'dry_leaves'
+  | 'mud_patch'
   | 'stone_tools'
   | 'animal_bones'
   | 'cave_painting'
   | 'food_pile'
   | 'berry_bush'
+  | 'fruit_tree'
+  | 'toxic_plant'
   | 'wild_roots'
+  | 'tuber_patch'
   | 'wild_nuts'
+  | 'mushroom_patch'
+  | 'toxic_mushroom'
+  | 'flower_patch'
+  | 'reed_clump'
   | 'meat_carcass'
   | 'fallen_body'
   | 'grave_mound'
   | 'water_spot'
+  | 'spring_pool'
   | 'tree'
+  | 'dead_tree'
+  | 'tree_root'
   | 'banyan_tree'
   | 'giant_fern'
   | 'river_rock'
@@ -126,13 +172,39 @@ export type ActivityType =
   | 'offer_scavengers'
   | 'bury_dead'
   | 'visit_grave'
-  | 'react_sound';
+  | 'react_sound'
+  | 'touch_examine'
+  | 'pick_up'
+  | 'consume'
+  | 'experiment'
+  | 'kindle_fire'
+  | 'build_shelter'
+  | 'rest_ground'
+  | 'retreat'
+  | 'confront'
+  | 'vocalize'
+  | 'give_item'
+  | 'drop_item';
 
 export type FuneraryStage = 'abandon' | 'scavenger_offering' | 'burial';
 
-export type WildlifeKind = 'prey_boar' | 'prey_deer' | 'predator_cat' | 'predator_hyena';
+export type WildlifeKind =
+  | 'prey_boar'
+  | 'prey_deer'
+  | 'prey_rabbit'
+  | 'prey_tapir'
+  | 'predator_cat'
+  | 'predator_hyena'
+  | 'predator_wolf';
 export type WildlifeRole = 'prey' | 'predator';
-export type WildlifeBehaviorState = 'wandering' | 'grazing' | 'stalking' | 'chasing' | 'fleeing';
+export type WildlifeBehaviorState =
+  | 'wandering'
+  | 'grazing'
+  | 'drinking'
+  | 'stalking'
+  | 'chasing'
+  | 'fleeing'
+  | 'scavenging';
 
 export interface WildlifeState {
   id: string;
@@ -150,10 +222,52 @@ export interface WildlifeState {
   respawnTimer: number;
   targetId: string | null;
   stateTimer: number;
+  hunger: number;
+  thirst: number;
   homeX: number;
   homeY: number;
   goalX: number;
   goalY: number;
+  sex?: 'male' | 'female';
+  lifeStage?: 'juvenile' | 'adult';
+  ageScale?: number;
+}
+
+export type AmbientCreatureKind = 'bird' | 'insect' | 'firefly' | 'critter';
+
+export interface AmbientCreatureState {
+  id: string;
+  kind: AmbientCreatureKind;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  altitude: number;
+  phase: number;
+  homeX: number;
+  homeY: number;
+  active: boolean;
+}
+
+export interface TrackMark {
+  x: number;
+  y: number;
+  angle: number;
+  kind: 'agent' | 'herbivore' | 'predator';
+  createdSimTime: number;
+}
+
+export type WeatherKind = 'clear' | 'windy' | 'rain' | 'storm';
+export type DayPhase = 'Dawn' | 'Morning' | 'Afternoon' | 'Sunset' | 'Night';
+
+export interface WeatherSnapshot {
+  kind: WeatherKind;
+  label: string;
+  intensity: number;
+  windStrength: number;
+  windAngle: number;
+  lightningFlash: number;
+  dayPhase: DayPhase;
 }
 
 export type SimulationSpeed = 1 | 2 | 5 | 10;
@@ -162,6 +276,8 @@ export type SimulationStatus = 'running' | 'paused' | 'completed';
 export interface AgentNeeds {
   /** 0 = full, 100 = starving */
   hunger: number;
+  /** 0 = hydrated, 100 = dehydrated */
+  thirst: number;
   /** 0 = exhausted, 100 = fully rested */
   energy: number;
   /** 0 = terrified, 100 = secure */
@@ -222,9 +338,21 @@ export interface WorldPoint {
   y: number;
 }
 
+export interface WorldObjectPhysical {
+  nutrition: number;
+  hydration: number;
+  toxicity: number;
+  restRecovery: number;
+  warmth: number;
+  portableItem: CarriedItemType;
+  hard: boolean;
+  flammable: boolean;
+}
+
 export interface WorldObject {
   id: string;
   kind: WorldObjectKind;
+  speciesKey: string;
   label: string;
   x: number;
   y: number;
@@ -237,15 +365,99 @@ export interface WorldObject {
   quantity: number;
   maxQuantity: number;
   regrowTimer: number;
+  regrowInterval?: number;
   fuel?: number;
   storedFood?: number;
   storedStones?: number;
   storedBranches?: number;
   occupiedBy: string | null;
+  abandoned?: boolean;
   active: boolean;
   insideCave: boolean;
+  biome?: BiomeType;
+  shade?: number;
+  variant?: number;
+  hiddenYield?: 'grubs' | 'branch' | 'flint' | 'water' | 'shelter' | null;
   deceasedName?: string;
   offeredToScavengers?: boolean;
+  freshness?: number;
+  physical: WorldObjectPhysical;
+}
+
+export interface AgentMemoryEntry {
+  simSeconds: number;
+  kind: 'resource' | 'threat' | 'social' | 'milestone' | 'failure';
+  summary: string;
+  targetId?: string;
+  x?: number;
+  y?: number;
+}
+
+export interface AgentSignal {
+  fromId: string;
+  fromName: string;
+  simSeconds: number;
+  decision: AgentDecision;
+  translation: string;
+}
+
+export interface SpatialMemoryEntry {
+  id: string;
+  category: 'object' | 'wildlife' | 'agent';
+  speciesKey: string;
+  label: string;
+  x: number;
+  y: number;
+  lastSeenSimTime: number;
+  alive: boolean;
+}
+
+export interface ExperienceBelief {
+  action: ActivityType;
+  speciesKey: string;
+  trials: number;
+  avgHungerDelta: number;
+  avgThirstDelta: number;
+  avgEnergyDelta: number;
+  avgSafetyDelta: number;
+  avgSocialDelta: number;
+  avgCuriosityDelta: number;
+  avgHealthDelta: number;
+  lastTriedSimTime: number;
+}
+
+export interface ObservedPeerAction {
+  peerId: string;
+  peerName: string;
+  activity: ActivityType;
+  targetSpeciesKey: string;
+  apparentOutcome: 'positive' | 'negative' | 'neutral';
+  observedAtSimTime: number;
+}
+
+export interface RememberedPlace {
+  id: string;
+  label: string;
+  category: 'cave' | 'water' | 'resource' | 'hazard' | 'landmark';
+  biome: BiomeType;
+  x: number;
+  y: number;
+  simTime: number;
+}
+
+export interface AgentKnowledgeState {
+  perceivedEntityIds: string[];
+  spatialMemory: Record<string, SpatialMemoryEntry>;
+  beliefs: Record<string, ExperienceBelief>;
+  peerTrust: Record<string, number>;
+  observedActions: ObservedPeerAction[];
+  discoveredWords: Record<string, ProtoKey>;
+  exploredCells: Record<string, number>;
+  discoveredBiomes: Record<string, number>;
+  rememberedPlaces: Record<string, RememberedPlace>;
+  learnedBehaviors: string[];
+  vocalCounts: Record<string, number>;
+  discoveriesCount: number;
 }
 
 export interface AgentPlan {
@@ -254,6 +466,7 @@ export interface AgentPlan {
   targetObjectId?: string;
   targetAgentId?: string;
   targetWildlifeId?: string;
+  targetSpeciesKey?: string;
   destination?: WorldPoint;
   duration: number;
   run?: boolean;
@@ -264,6 +477,7 @@ export interface AgentPlan {
 
 export interface AgentState {
   id: string;
+  visualTemplateId: string;
   code: string;
   name: string;
   sex: 'male' | 'female';
@@ -271,6 +485,7 @@ export interface AgentState {
   ageScale: number;
   hasTool: boolean;
   health: number;
+  sicknessTimer: number;
   ageSeconds: number;
   maxLifespanSeconds: number;
   damageCooldown: number;
@@ -291,6 +506,7 @@ export interface AgentState {
   expressionState: string;
   gesture: HandGesture;
   carrying: CarriedItemType;
+  carriedSpeciesKey: string | null;
   needs: AgentNeeds;
   activity: ActivityType;
   activityLabel: string;
@@ -299,6 +515,7 @@ export interface AgentState {
   targetObjectId: string | null;
   targetAgentId: string | null;
   targetWildlifeId: string | null;
+  targetSpeciesKey: string | null;
   path: WorldPoint[];
   pathIndex: number;
   actionTimer: number;
@@ -311,10 +528,72 @@ export interface AgentState {
   lastUtterance: AgentUtterance | null;
   lastDecision: AgentDecision | null;
   recentTargets: string[];
+  unreachableTargets: Record<string, number>;
+  memory: AgentMemoryEntry[];
+  inboxSignals: AgentSignal[];
+  knowledge: AgentKnowledgeState;
+  repathCooldown: number;
   lastStepStuckTime: number;
   lastProgressX: number;
   lastProgressY: number;
   inCave: boolean;
+  brainAssignment?: AgentBrainAssignment;
+  motherId?: string | null;
+  fatherId?: string | null;
+  gestationPartnerId?: string | null;
+  offspringIds?: string[];
+  createdAtSimSeconds?: number;
+}
+
+export interface ActionStateSnapshot {
+  health: number;
+  hunger: number;
+  thirst: number;
+  energy: number;
+  safety: number;
+  social: number;
+  curiosity: number;
+  carrying: CarriedItemType;
+  hasTool: boolean;
+  inCave: boolean;
+  x: number;
+  y: number;
+}
+
+export interface ActionLifecycleEvent {
+  stage: 'completed' | 'cancelled';
+  agentId: string;
+  agentName: string;
+  activity: ActivityType;
+  goalLabel: string;
+  speciesKey: string;
+  targetId?: string;
+  targetLabel?: string;
+  involvedAgentIds: string[];
+  outcome: string;
+  description: string;
+  beforeState: ActionStateSnapshot;
+  afterState: ActionStateSnapshot;
+  simSeconds: number;
+  day: number;
+  timeFormatted: string;
+}
+
+export type AIProviderKind =
+  | 'local-utility'
+  | 'server-proxy'
+  | 'openai-compatible'
+  | 'anthropic'
+  | 'gemini';
+
+export type AIUpstreamProvider = 'gemini' | 'groq' | 'openrouter' | 'cloudflare_ai';
+
+export interface AgentBrainAssignment {
+  provider: AIProviderKind;
+  upstreamProvider?: AIUpstreamProvider;
+  model: string;
+  label: string;
+  endpoint?: string;
 }
 
 export interface TribeMilestones {
@@ -330,6 +609,21 @@ export interface TribeMilestones {
   burials: number;
 }
 
+export type SimEventCategory =
+  | 'discovery'
+  | 'food'
+  | 'danger'
+  | 'wildlife'
+  | 'social'
+  | 'reproduction'
+  | 'death'
+  | 'exploration'
+  | 'environment'
+  | 'movement'
+  | 'interaction'
+  | 'resource'
+  | 'system';
+
 export interface SimEvent {
   id: number;
   simSeconds: number;
@@ -338,13 +632,34 @@ export interface SimEvent {
   actorId?: string;
   actorName?: string;
   targetId?: string;
-  category: 'movement' | 'interaction' | 'social' | 'resource' | 'environment' | 'system';
+  category: SimEventCategory;
+  importance?: 'normal' | 'major';
   message: string;
+}
+
+export interface CommunicationRecord {
+  id: number;
+  simSeconds: number;
+  timeFormatted: string;
+  speakerId: string;
+  speakerName: string;
+  listenerId?: string;
+  listenerName?: string;
+  rawSound: string;
+  expressionKey: ProtoKey;
+  protoAction?: ProtoKey;
+  protoResource?: ProtoKey;
+  translation?: string;
+  context?: string;
 }
 
 export interface SimulationConfig {
   maxDurationSeconds: number;
   seed: number;
+  initialPopulation?: number;
+  agentBrains?: AgentBrainAssignment[];
+  useServerProxy?: boolean;
+  aiEndpoint?: string;
 }
 
 export interface SimulationClockSnapshot {
@@ -364,6 +679,7 @@ export interface SimulationClockSnapshot {
 export interface WorldObjectSnapshot {
   id: string;
   kind: WorldObjectKind;
+  speciesKey: string;
   label: string;
   x: number;
   y: number;
@@ -375,6 +691,9 @@ export interface WorldObjectSnapshot {
   storedBranches?: number;
   occupiedBy: string | null;
   active: boolean;
+  insideCave: boolean;
+  biome?: BiomeType;
+  variant?: number;
 }
 
 export interface SimulationSnapshot {
@@ -382,8 +701,12 @@ export interface SimulationSnapshot {
   agents: AgentState[];
   objects: WorldObjectSnapshot[];
   wildlife: WildlifeState[];
+  ambientWildlife: AmbientCreatureState[];
+  tracks: TrackMark[];
+  weather: WeatherSnapshot;
   milestones: TribeMilestones;
   events: SimEvent[];
+  communicationLog: CommunicationRecord[];
   selectedAgentId: string | null;
   population: number;
 }

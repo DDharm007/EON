@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { SimulationClockSnapshot, SimulationSpeed } from '../simulation/types';
 
 interface BottomControlsProps {
@@ -23,9 +23,10 @@ export const BottomControls: React.FC<BottomControlsProps> = ({
   onSetSpeed,
   onReset,
 }) => {
+  const [confirmingReset, setConfirmingReset] = useState(false);
   const isRunning = clock.status === 'running';
   const playLabel =
-    clock.status === 'completed' ? 'Done' : isRunning ? 'Pause' : 'Resume';
+    clock.status === 'completed' ? 'Done' : isRunning ? 'Pause' : 'Play';
 
   return (
     <footer className="pixel-panel eon-bottom-bar" aria-label="Simulation controls">
@@ -51,20 +52,50 @@ export const BottomControls: React.FC<BottomControlsProps> = ({
         ))}
       </div>
 
-      <button type="button" className="pixel-btn" onClick={onReset}>
-        Reset
-      </button>
+      {!confirmingReset ? (
+        <button
+          type="button"
+          className="pixel-btn"
+          onClick={() => setConfirmingReset(true)}
+        >
+          Reset
+        </button>
+      ) : (
+        <div className="reset-confirm-group">
+          <span className="reset-confirm-label">Reset?</span>
+          <button
+            type="button"
+            className="pixel-btn btn-danger"
+            onClick={() => {
+              setConfirmingReset(false);
+              onReset();
+            }}
+          >
+            Yes
+          </button>
+          <button
+            type="button"
+            className="pixel-btn"
+            onClick={() => setConfirmingReset(false)}
+          >
+            No
+          </button>
+        </div>
+      )}
 
       <div className="timer-box">
         <span>
           {formatDuration(clock.elapsedSimSeconds)} / {formatDuration(clock.maxDurationSeconds)}
         </span>
-        <div className="timer-progress" aria-hidden="true">
+        <div className="timer-progress" title={`Simulation timeline (${Math.round(clock.progressRatio * 100)}%)`}>
           <div
             className="timer-progress-fill"
             style={{ width: `${Math.round(clock.progressRatio * 100)}%` }}
           />
         </div>
+        <span className="timer-world-clock">
+          D{clock.day} {clock.timeFormatted}
+        </span>
       </div>
 
       <span className="controls-hint">WASD/Drag: Pan · Wheel: Zoom</span>

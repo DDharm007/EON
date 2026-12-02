@@ -1,0 +1,3600 @@
+{
+  "monitorId": "mon-zuri-9",
+  "agentId": "zuri-9",
+  "agentCode": "HOM-14",
+  "agentName": "Zuri",
+  "sex": "female",
+  "generation": 3,
+  "motherId": "zuri",
+  "fatherId": "koda",
+  "offspringIds": [],
+  "personality": {
+    "archetype": "Curious Tracker",
+    "summary": "Watches insects, nuts, and animal tracks closely while keeping close to the cave mouth.",
+    "curiosityWeight": 1.45,
+    "socialWeight": 1.3,
+    "laborWeight": 1.2,
+    "cautionWeight": 1.1,
+    "experimentWeight": 1.45,
+    "cooperationWeight": 1.35
+  },
+  "brainAssignment": {
+    "provider": "server-proxy",
+    "upstreamProvider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "label": "Llama 3.3 70B (Groq)"
+  },
+  "spawnedAtSimSeconds": 1690.8477153,
+  "spawnedAtRealIso": "2026-12-02T09:01:02.573Z",
+  "initialAgeSeconds": 0,
+  "maxLifespanSeconds": 1150,
+  "status": "finalized_end",
+  "finalizedAtSimSeconds": 1800,
+  "finalizedAtRealIso": "2026-12-02T09:02:51.780Z",
+  "isolationViolationsRejected": 0,
+  "initialState": {
+    "health": 100,
+    "energy": 90,
+    "hunger": 25,
+    "thirst": 25,
+    "safety": 80,
+    "social": 72,
+    "curiosity": 70,
+    "ageSeconds": 0,
+    "ageScale": 0.76,
+    "x": 296,
+    "y": 312,
+    "inCave": false,
+    "biome": "forest_clearing",
+    "activity": "idle",
+    "phase": "deciding",
+    "goalLabel": "Perceive & learn",
+    "posture": "idle",
+    "expressionState": "Idle",
+    "hasTool": false,
+    "carrying": null,
+    "sicknessTimer": 0,
+    "gestationTimer": 0,
+    "discoveriesCount": 0,
+    "beliefCount": 0,
+    "wordCount": 0,
+    "peerTrustCount": 0
+  },
+  "latestState": {
+    "health": 76.33440260000015,
+    "energy": 56.83246646800143,
+    "hunger": 56.32560051699659,
+    "thirst": 7.9634534497500615,
+    "safety": 100,
+    "social": 97.16448125799847,
+    "curiosity": 51.67399220000049,
+    "ageSeconds": 109.16091769999991,
+    "ageScale": 0.8909931012399132,
+    "x": 234.0435255528281,
+    "y": 450.6690802094047,
+    "inCave": false,
+    "biome": "dense_forest",
+    "activity": "consume",
+    "phase": "deciding",
+    "goalLabel": "Taste Thicket Stick",
+    "posture": "idle",
+    "expressionState": "Excited",
+    "hasTool": false,
+    "carrying": null,
+    "sicknessTimer": 0,
+    "gestationTimer": 0,
+    "discoveriesCount": 6,
+    "beliefCount": 18,
+    "wordCount": 1,
+    "peerTrustCount": 3
+  },
+  "finalPeerTrust": {
+    "zuri-5": 0.14,
+    "zuri": 0.04,
+    "taru-6": 0.28
+  },
+  "counters": {
+    "decisionsObserved": 24,
+    "actionsCompleted": 20,
+    "actionsCancelled": 2,
+    "consumptionsNourished": 0,
+    "consumptionsHydrated": 2,
+    "consumptionsFailed": 6,
+    "poisonings": 0,
+    "toolsCrafted": 0,
+    "firesIgnited": 0,
+    "sheltersBuilt": 1,
+    "huntsSucceeded": 0,
+    "predatorsDeterred": 0,
+    "maulingsReceived": 0,
+    "communicationsSent": 3,
+    "communicationsReceived": 2,
+    "cooperationEvents": 0,
+    "conflictEvents": 0,
+    "failuresObserved": 13,
+    "reproductionBonds": 0,
+    "offspringBornCount": 0
+  },
+  "records": [
+    {
+      "sequence": 1,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1690.8477153,
+      "day": 2,
+      "timeFormatted": "10:10",
+      "realTimestamp": "2026-12-02T09:01:02.573Z",
+      "eventType": "agent_born",
+      "description": "Zuri (zuri-9, Gen 3) was born and assigned dedicated monitor mon-zuri-9.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "zuri",
+        "koda"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "health": 100,
+        "energy": 90,
+        "hunger": 25,
+        "thirst": 25,
+        "safety": 80,
+        "social": 72,
+        "curiosity": 70,
+        "ageSeconds": 0,
+        "ageScale": 0.76,
+        "x": 296,
+        "y": 312,
+        "inCave": false,
+        "biome": "forest_clearing",
+        "activity": "idle",
+        "phase": "deciding",
+        "goalLabel": "Perceive & learn",
+        "posture": "idle",
+        "expressionState": "Idle",
+        "hasTool": false,
+        "carrying": null,
+        "sicknessTimer": 0,
+        "gestationTimer": 0,
+        "discoveriesCount": 0,
+        "beliefCount": 0,
+        "wordCount": 0,
+        "peerTrustCount": 0
+      },
+      "outcome": "born_monitored"
+    },
+    {
+      "sequence": 2,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1692.9091806000001,
+      "day": 2,
+      "timeFormatted": "10:12",
+      "realTimestamp": "2026-12-02T09:01:04.635Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from idle (\"Perceive & learn\") to consume (\"Taste Fallen Log Nuts & Insects\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "idle",
+        "phase": "deciding",
+        "goalLabel": "Perceive & learn",
+        "energy": 89.03449665599985,
+        "hunger": 25.512923651500067,
+        "thirst": 25.363320919812534
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Fallen Log Nuts & Insects",
+        "energy": 89.01049665599984,
+        "hunger": 25.525673651500068,
+        "thirst": 25.372352169812533
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 3,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1694.7405036,
+      "day": 2,
+      "timeFormatted": "10:14",
+      "realTimestamp": "2026-12-02T09:01:06.451Z",
+      "eventType": "action_cancelled",
+      "description": "Zuri cancelled consume: Target food or water source depleted",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 26.17396199350005,
+        "thirst": 25.83155641206251,
+        "energy": 88.13146161599995,
+        "safety": 81.57657926150029,
+        "social": 71.45500963799972,
+        "curiosity": 73.8382892638002,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 235.97835551632994,
+        "y": 281.83023482752975
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 26.17396199350005,
+        "thirst": 25.83155641206251,
+        "energy": 88.13146161599995,
+        "safety": 81.57657926150029,
+        "social": 71.45500963799972,
+        "curiosity": 73.8382892638002,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 235.97835551632994,
+        "y": 281.83023482752975
+      },
+      "outcome": "cancelled"
+    },
+    {
+      "sequence": 4,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1694.7405036,
+      "day": 2,
+      "timeFormatted": "10:14",
+      "realTimestamp": "2026-12-02T09:01:06.453Z",
+      "eventType": "activity_changed",
+      "description": "Zuri switched from consume (\"Taste Fallen Log Nuts & Insects\") to idle (\"Taste Fallen Log Nuts & Insects\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Fallen Log Nuts & Insects",
+        "energy": 88.13802129599996,
+        "hunger": 26.169124229500046,
+        "thirst": 25.828129662562507
+      },
+      "afterState": {
+        "activity": "idle",
+        "phase": "acting",
+        "goalLabel": "Taste Fallen Log Nuts & Insects",
+        "energy": 88.13146161599995,
+        "hunger": 26.17396199350005,
+        "thirst": 25.83155641206251
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 5,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1694.7905036,
+      "day": 2,
+      "timeFormatted": "10:14",
+      "realTimestamp": "2026-12-02T09:01:06.514Z",
+      "eventType": "action_completed",
+      "description": "Zuri completed idle (Fallen Log Nuts & Insects).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 26.18671199350005,
+        "thirst": 25.84058766206251,
+        "energy": 88.10746161599995,
+        "safety": 81.59682926150029,
+        "social": 71.44800963799972,
+        "curiosity": 73.88758926380021,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 235.97835551632994,
+        "y": 281.83023482752975
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 26.18671199350005,
+        "thirst": 25.84058766206251,
+        "energy": 88.10746161599995,
+        "safety": 81.59682926150029,
+        "social": 71.44800963799972,
+        "curiosity": 73.88758926380021,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 235.97835551632994,
+        "y": 281.83023482752975
+      },
+      "outcome": "completed"
+    },
+    {
+      "sequence": 6,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1695.1768465,
+      "day": 2,
+      "timeFormatted": "10:15",
+      "realTimestamp": "2026-12-02T09:01:06.902Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from idle (\"Taste Fallen Log Nuts & Insects\") to vocalize (\"Signal to Zuri\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "idle",
+        "phase": "deciding",
+        "goalLabel": "Taste Fallen Log Nuts & Insects",
+        "energy": 87.94601702399993,
+        "hunger": 26.272479433000065,
+        "thirst": 25.901339598375017
+      },
+      "afterState": {
+        "activity": "vocalize",
+        "phase": "moving",
+        "goalLabel": "Signal to Zuri",
+        "energy": 87.92201702399993,
+        "hunger": 26.285229433000065,
+        "thirst": 25.910370848375017
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 7,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1696.6553262,
+      "day": 2,
+      "timeFormatted": "10:16",
+      "realTimestamp": "2026-12-02T09:01:08.366Z",
+      "eventType": "communication_sent",
+      "description": "Zuri vocalized \"Krr!\" to Zuri.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "zuri-5"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "social": 71.18906266999959,
+        "expressionState": "Joyful"
+      },
+      "outcome": "peer-greeting"
+    },
+    {
+      "sequence": 8,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1700.5340139999998,
+      "day": 2,
+      "timeFormatted": "10:20",
+      "realTimestamp": "2026-12-02T09:01:12.259Z",
+      "eventType": "interaction_peer",
+      "description": "Zuri interacted vocally with Zuri.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "zuri-5"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 26.808611246800076,
+        "thirst": 26.28109963315001,
+        "energy": 87.21234676799995,
+        "safety": 82.35208241450043,
+        "social": 71.18693447399956,
+        "curiosity": 75.72630434740022,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 221.97171610377399,
+        "y": 355.14049957286977
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 27.797676635800077,
+        "thirst": 26.98168761702496,
+        "energy": 85.35057662399994,
+        "safety": 83.92295097350069,
+        "social": 100,
+        "curiosity": 79.55069051820023,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 221.97171610377399,
+        "y": 355.14049957286977
+      },
+      "outcome": "socialized"
+    },
+    {
+      "sequence": 9,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1700.5340139999998,
+      "day": 2,
+      "timeFormatted": "10:20",
+      "realTimestamp": "2026-12-02T09:01:12.262Z",
+      "eventType": "discovery_made",
+      "description": "Zuri recorded a personal discovery (total 1).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "discoveriesCount": 0,
+        "beliefCount": 1
+      },
+      "afterState": {
+        "discoveriesCount": 1,
+        "beliefCount": 2
+      },
+      "outcome": "discovery_recorded"
+    },
+    {
+      "sequence": 10,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1700.5340139999998,
+      "day": 2,
+      "timeFormatted": "10:20",
+      "realTimestamp": "2026-12-02T09:01:12.262Z",
+      "eventType": "relationship_changed",
+      "description": "Zuri trust toward zuri-5 shifted (0.00 -> 0.14).",
+      "involvedAgentIds": [
+        "zuri-9",
+        "zuri-5"
+      ],
+      "beforeState": {
+        "peerTrustCount": 0
+      },
+      "afterState": {
+        "peerTrustCount": 1
+      },
+      "outcome": "trust_increased"
+    },
+    {
+      "sequence": 11,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1701.1213005,
+      "day": 2,
+      "timeFormatted": "10:21",
+      "realTimestamp": "2026-12-02T09:01:12.847Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from vocalize (\"Signal to Zuri\") to observe_peer (\"Observe Zuri\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "vocalize",
+        "phase": "deciding",
+        "goalLabel": "Signal to Zuri",
+        "energy": 85.09267910399988,
+        "hunger": 27.93468469330011,
+        "thirst": 27.07873499108748
+      },
+      "afterState": {
+        "activity": "observe_peer",
+        "phase": "moving",
+        "goalLabel": "Observe Zuri",
+        "energy": 85.06867910399988,
+        "hunger": 27.94743469330011,
+        "thirst": 27.08776624108748
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 12,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1704.7659076999998,
+      "day": 2,
+      "timeFormatted": "10:24",
+      "realTimestamp": "2026-12-02T09:01:16.491Z",
+      "eventType": "interaction_peer",
+      "description": "Zuri observed Zuri.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "zuri"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 27.952967819500135,
+        "thirst": 27.091685538812495,
+        "energy": 85.06117655999985,
+        "safety": 84.1671322775008,
+        "social": 99.91559164799993,
+        "curiosity": 80.14516648300044,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 221.97171610377399,
+        "y": 355.14049957286977
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 28.878356929000123,
+        "thirst": 27.74716949137494,
+        "energy": 83.31926764799987,
+        "safety": 85.636867922001,
+        "social": 99.40753488199967,
+        "curiosity": 46.726077363001615,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 222.75222616592228,
+        "y": 351.0156808632799
+      },
+      "outcome": "observed_peer"
+    },
+    {
+      "sequence": 13,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1704.7659076999998,
+      "day": 2,
+      "timeFormatted": "10:24",
+      "realTimestamp": "2026-12-02T09:01:16.493Z",
+      "eventType": "relationship_changed",
+      "description": "Zuri trust toward zuri shifted (0.00 -> 0.04).",
+      "involvedAgentIds": [
+        "zuri-9",
+        "zuri"
+      ],
+      "beforeState": {
+        "peerTrustCount": 1
+      },
+      "afterState": {
+        "peerTrustCount": 2
+      },
+      "outcome": "trust_increased"
+    },
+    {
+      "sequence": 14,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1705.7259793,
+      "day": 2,
+      "timeFormatted": "10:25",
+      "realTimestamp": "2026-12-02T09:01:17.441Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from observe_peer (\"Observe Zuri\") to consume (\"Taste Wild Fig Tree (West)\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "observe_peer",
+        "phase": "deciding",
+        "goalLabel": "Observe Zuri",
+        "energy": 82.86570187199983,
+        "hunger": 29.11931374750013,
+        "thirst": 27.91784723781243
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Wild Fig Tree (West)",
+        "energy": 82.85843327999974,
+        "hunger": 29.123175187000175,
+        "thirst": 27.920582424124966
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 15,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1706.0318207999999,
+      "day": 2,
+      "timeFormatted": "10:26",
+      "realTimestamp": "2026-12-02T09:01:17.807Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to dense forest.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 210.12638108244852,
+        "y": 346.8395526934014
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 207.93105783569646,
+        "y": 346.3092539268754
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 16,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1709.55692,
+      "day": 2,
+      "timeFormatted": "10:29",
+      "realTimestamp": "2026-12-02T09:01:21.268Z",
+      "eventType": "resource_failed",
+      "description": "Zuri found nothing edible to consume.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 29.27712840640021,
+        "thirst": 28.02963262119998,
+        "energy": 82.64968315199971,
+        "safety": 86.20182984050119,
+        "social": 99.21223940399949,
+        "curiosity": 48.10151551520188,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 204.73290773524639,
+        "y": 347.10212557815566
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 30.143119779400187,
+        "thirst": 28.643043177074937,
+        "energy": 81.01958174399975,
+        "safety": 87.5772279035014,
+        "social": 98.73679315999924,
+        "curiosity": 51.45001549080189,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 206.66777981052158,
+        "y": 347.28900936500173
+      },
+      "outcome": "consume_failed"
+    },
+    {
+      "sequence": 17,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1710.5786758,
+      "day": 2,
+      "timeFormatted": "10:30",
+      "realTimestamp": "2026-12-02T09:01:22.305Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste Wild Fig Tree (West)\") to experiment (\"Probe inside Mossy Fallen Log\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Wild Fig Tree (West)",
+        "energy": 80.55313895999974,
+        "hunger": 30.390917508400197,
+        "thirst": 28.818566568449928
+      },
+      "afterState": {
+        "activity": "experiment",
+        "phase": "moving",
+        "goalLabel": "Probe inside Mossy Fallen Log",
+        "energy": 80.52913895999974,
+        "hunger": 30.403667508400197,
+        "thirst": 28.827597818449927
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 18,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1715.663097,
+      "day": 2,
+      "timeFormatted": "10:35",
+      "realTimestamp": "2026-12-02T09:01:27.389Z",
+      "eventType": "resource_consumed",
+      "description": "Zuri pulled a sturdy dry branch from Mossy Fallen Log.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "health": 100,
+        "energy": 78.11261678399956,
+        "hunger": 31.89186343090031,
+        "thirst": 29.881736596887464,
+        "safety": 87.9779684105013,
+        "social": 97.55235511799884,
+        "curiosity": 40.239371580601244,
+        "ageSeconds": 24.765381700000226,
+        "ageScale": 0.7897184580399805,
+        "x": 155.12288673015183,
+        "y": 436.2780509498051,
+        "inCave": false,
+        "biome": "dense_forest",
+        "activity": "experiment",
+        "phase": "acting",
+        "goalLabel": "Probe inside Mossy Fallen Log",
+        "posture": "crouch",
+        "expressionState": "Keen",
+        "hasTool": false,
+        "carrying": null,
+        "sicknessTimer": 0,
+        "gestationTimer": 0,
+        "discoveriesCount": 1,
+        "beliefCount": 4,
+        "wordCount": 0,
+        "peerTrustCount": 2
+      },
+      "outcome": "food"
+    },
+    {
+      "sequence": 19,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1715.663097,
+      "day": 2,
+      "timeFormatted": "10:35",
+      "realTimestamp": "2026-12-02T09:01:27.391Z",
+      "eventType": "action_completed",
+      "description": "Zuri pulled a sturdy dry branch from Mossy Fallen Log.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 31.134618567400263,
+        "thirst": 29.345354818574958,
+        "energy": 79.53801887999973,
+        "safety": 88.82729657000162,
+        "social": 98.30467065799898,
+        "curiosity": 54.493392540602024,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 155.12288673015183,
+        "y": 436.2780509498051
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 31.904613430900312,
+        "thirst": 29.890767846887464,
+        "energy": 78.08861678399956,
+        "safety": 87.9037184105013,
+        "social": 97.52985511799885,
+        "curiosity": 39.99937158060124,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 155.12288673015183,
+        "y": 436.2780509498051
+      },
+      "outcome": "forage"
+    },
+    {
+      "sequence": 20,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1715.663097,
+      "day": 2,
+      "timeFormatted": "10:35",
+      "realTimestamp": "2026-12-02T09:01:27.392Z",
+      "eventType": "inventory_changed",
+      "description": "Zuri carried item changed: none -> branch.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "carrying": null
+      },
+      "afterState": {
+        "carrying": "branch"
+      },
+      "outcome": "item_held"
+    },
+    {
+      "sequence": 21,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1715.663097,
+      "day": 2,
+      "timeFormatted": "10:35",
+      "realTimestamp": "2026-12-02T09:01:27.392Z",
+      "eventType": "discovery_made",
+      "description": "Zuri recorded a personal discovery (total 2).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "discoveriesCount": 1,
+        "beliefCount": 4
+      },
+      "afterState": {
+        "discoveriesCount": 2,
+        "beliefCount": 5
+      },
+      "outcome": "discovery_recorded"
+    },
+    {
+      "sequence": 22,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1716.4398758,
+      "day": 2,
+      "timeFormatted": "10:36",
+      "realTimestamp": "2026-12-02T09:01:28.166Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from experiment (\"Probe inside Mossy Fallen Log\") to experiment (\"Experiment with branch & Woven Branch Hollow\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "experiment",
+        "phase": "deciding",
+        "goalLabel": "Probe inside Mossy Fallen Log",
+        "energy": 77.7397629599996,
+        "hunger": 32.08994202490026,
+        "thirst": 30.02204226763744
+      },
+      "afterState": {
+        "activity": "experiment",
+        "phase": "moving",
+        "goalLabel": "Experiment with branch & Woven Branch Hollow",
+        "energy": 77.7157629599996,
+        "hunger": 32.10269202490026,
+        "thirst": 30.031073517637438
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 23,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1721.0984528000001,
+      "day": 2,
+      "timeFormatted": "10:41",
+      "realTimestamp": "2026-12-02T09:01:32.824Z",
+      "eventType": "failure_observed",
+      "description": "Zuri tested branch against Woven Branch Hollow without lasting change.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 32.62474570150014,
+        "thirst": 30.40086153856239,
+        "energy": 77.09592909599965,
+        "safety": 89.127268085001,
+        "social": 97.07031633299887,
+        "curiosity": 42.21935718680101,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 228.63095791443502,
+        "y": 455.1472078117028
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 33.43662722200007,
+        "thirst": 30.975944282249937,
+        "energy": 76.01342040199975,
+        "safety": 96.45012101500159,
+        "social": 96.62457745899854,
+        "curiosity": 14.936881506799246,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 228.63095791443502,
+        "y": 455.1472078117028
+      },
+      "outcome": "experiment_no_effect"
+    },
+    {
+      "sequence": 24,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1721.8127216,
+      "day": 2,
+      "timeFormatted": "10:41",
+      "realTimestamp": "2026-12-02T09:01:33.541Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from experiment (\"Experiment with branch & Woven Branch Hollow\") to experiment (\"Experiment with branch & Thicket Stick\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "experiment",
+        "phase": "deciding",
+        "goalLabel": "Experiment with branch & Woven Branch Hollow",
+        "energy": 75.78756900999983,
+        "hunger": 33.60601576600001,
+        "thirst": 31.09592783424992
+      },
+      "afterState": {
+        "activity": "experiment",
+        "phase": "acting",
+        "goalLabel": "Experiment with branch & Thicket Stick",
+        "energy": 75.77056900999983,
+        "hunger": 33.61876576600001,
+        "thirst": 31.10495908424992
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 25,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1724.4664397,
+      "day": 2,
+      "timeFormatted": "10:44",
+      "realTimestamp": "2026-12-02T09:01:36.178Z",
+      "eventType": "failure_observed",
+      "description": "Zuri tested branch against Thicket Stick without lasting change.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 33.61876576600001,
+        "thirst": 31.10495908424992,
+        "energy": 75.77056900999983,
+        "safety": 98.09293925500128,
+        "social": 96.5245798269985,
+        "curiosity": 15.641150543599155,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 228.63095791443502,
+        "y": 455.1472078117028
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 34.295463881499856,
+        "thirst": 31.584286916062375,
+        "energy": 74.86830485600002,
+        "safety": 100,
+        "social": 95.84697307399844,
+        "curiosity": 0,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 228.63095791443502,
+        "y": 455.1472078117028
+      },
+      "outcome": "experiment_no_effect"
+    },
+    {
+      "sequence": 26,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1725.4820011,
+      "day": 2,
+      "timeFormatted": "10:45",
+      "realTimestamp": "2026-12-02T09:01:37.207Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from experiment (\"Experiment with branch & Thicket Stick\") to experiment (\"Experiment with branch & Riverbank Wild Bulbs\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "experiment",
+        "phase": "deciding",
+        "goalLabel": "Experiment with branch & Thicket Stick",
+        "energy": 74.54001398000004,
+        "hunger": 34.54168203849983,
+        "thirst": 31.758691443937387
+      },
+      "afterState": {
+        "activity": "experiment",
+        "phase": "moving",
+        "goalLabel": "Experiment with branch & Riverbank Wild Bulbs",
+        "energy": 74.52301398000004,
+        "hunger": 34.554432038499826,
+        "thirst": 31.767722693937387
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 27,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1726.1987900999998,
+      "day": 2,
+      "timeFormatted": "10:46",
+      "realTimestamp": "2026-12-02T09:01:37.925Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to forest clearing.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 255.81425841177546,
+        "y": 476.57814606557963
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 257.96189005005704,
+        "y": 478.04364200424743
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 28,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1726.27571,
+      "day": 2,
+      "timeFormatted": "10:46",
+      "realTimestamp": "2026-12-02T09:01:37.990Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to open grassland.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 260.6821533025872,
+        "y": 479.8998889870308
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "open_grassland",
+        "x": 261.2658022671294,
+        "y": 480.29815802530436
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 29,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1730.1815376,
+      "day": 2,
+      "timeFormatted": "10:50",
+      "realTimestamp": "2026-12-02T09:01:41.905Z",
+      "eventType": "failure_observed",
+      "description": "Zuri tested branch against Riverbank Wild Bulbs without lasting change.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 35.0992165860998,
+        "thirst": 32.15361174848742,
+        "energy": 73.893539966,
+        "safety": 98.87315423049971,
+        "social": 95.1133554939984,
+        "curiosity": 2.518737788800184,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 291.1277826211051,
+        "y": 500.67530750907054
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 35.905168846599615,
+        "thirst": 32.76939863023732,
+        "energy": 72.57367890400015,
+        "safety": 94.8770007174998,
+        "social": 93.6910867989987,
+        "curiosity": 0,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 291.1277826211051,
+        "y": 500.67530750907054
+      },
+      "outcome": "experiment_no_effect"
+    },
+    {
+      "sequence": 30,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1731.0170308999998,
+      "day": 2,
+      "timeFormatted": "10:51",
+      "realTimestamp": "2026-12-02T09:01:42.743Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from experiment (\"Experiment with branch & Riverbank Wild Bulbs\") to experiment (\"Experiment with branch & Mottled Nightshade\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "experiment",
+        "phase": "deciding",
+        "goalLabel": "Experiment with branch & Riverbank Wild Bulbs",
+        "energy": 72.30661118200027,
+        "hunger": 36.10546963809953,
+        "thirst": 32.93631595648725
+      },
+      "afterState": {
+        "activity": "experiment",
+        "phase": "moving",
+        "goalLabel": "Experiment with branch & Mottled Nightshade",
+        "energy": 72.28961118200027,
+        "hunger": 36.118219638099525,
+        "thirst": 32.946940956487246
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 31,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1732.0239593,
+      "day": 2,
+      "timeFormatted": "10:52",
+      "realTimestamp": "2026-12-02T09:01:43.753Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to bushland.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "open_grassland",
+        "x": 323.0672449412159,
+        "y": 464.42071722802655
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "bushland",
+        "x": 324.3814161512497,
+        "y": 462.1772926068908
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 32,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1735.3508639,
+      "day": 2,
+      "timeFormatted": "10:55",
+      "realTimestamp": "2026-12-02T09:01:47.062Z",
+      "eventType": "failure_observed",
+      "description": "Zuri tested branch against Mottled Nightshade without lasting change.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 36.50329828929954,
+        "thirst": 33.2678398324873,
+        "energy": 71.91976163000031,
+        "safety": 92.97294747849998,
+        "social": 92.82560805399888,
+        "curiosity": 1.896360094599994,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 326.0989196473589,
+        "y": 459.24533853527555
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 37.33103854029937,
+        "thirst": 33.957623374987136,
+        "energy": 70.81610796200056,
+        "safety": 89.75936768050028,
+        "social": 91.36488996399923,
+        "curiosity": 0,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 326.0989196473589,
+        "y": 459.24533853527555
+      },
+      "outcome": "experiment_no_effect"
+    },
+    {
+      "sequence": 33,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1735.9872361999999,
+      "day": 2,
+      "timeFormatted": "10:55",
+      "realTimestamp": "2026-12-02T09:01:47.712Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from experiment (\"Experiment with branch & Mottled Nightshade\") to vocalize (\"Signal to Taru\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "experiment",
+        "phase": "deciding",
+        "goalLabel": "Experiment with branch & Mottled Nightshade",
+        "energy": 70.61674138000059,
+        "hunger": 37.48056347679935,
+        "thirst": 34.08222748873711
+      },
+      "afterState": {
+        "activity": "vocalize",
+        "phase": "moving",
+        "goalLabel": "Signal to Taru",
+        "energy": 70.5997413800006,
+        "hunger": 37.493313476799344,
+        "thirst": 34.09285248873711
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 34,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1736.1151447,
+      "day": 2,
+      "timeFormatted": "10:56",
+      "realTimestamp": "2026-12-02T09:01:47.839Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to open grassland.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "bushland",
+        "x": 326.6961590014117,
+        "y": 463.25231581204895
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "open_grassland",
+        "x": 327.07945437614734,
+        "y": 465.8239076645221
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 35,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1737.0189168,
+      "day": 2,
+      "timeFormatted": "10:57",
+      "realTimestamp": "2026-12-02T09:01:48.744Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to bushland.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "open_grassland",
+        "x": 332.0675180913715,
+        "y": 509.93851262741583
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "bushland",
+        "x": 332.3581980828268,
+        "y": 512.5222125214761
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 36,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1738.6205587,
+      "day": 2,
+      "timeFormatted": "10:58",
+      "realTimestamp": "2026-12-02T09:01:50.332Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to muddy riverbank.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "bushland",
+        "x": 342.973126255969,
+        "y": 591.4987255259437
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 343.0617155298161,
+        "y": 592.2321377266248
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 37,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1739.2567319,
+      "day": 2,
+      "timeFormatted": "10:59",
+      "realTimestamp": "2026-12-02T09:01:50.983Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to shallow crossing.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 343.94183273650964,
+        "y": 622.6867796427329
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "shallow_crossing",
+        "x": 343.9580711513274,
+        "y": 625.2867289333699
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 38,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1739.8164398,
+      "day": 2,
+      "timeFormatted": "10:59",
+      "realTimestamp": "2026-12-02T09:01:51.542Z",
+      "eventType": "communication_sent",
+      "description": "Zuri vocalized \"Ooh!\" to Taru.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "social": 89.6572646509994,
+        "expressionState": "Warm"
+      },
+      "outcome": "peer-greeting"
+    },
+    {
+      "sequence": 39,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1739.8164398,
+      "day": 2,
+      "timeFormatted": "10:59",
+      "realTimestamp": "2026-12-02T09:01:51.545Z",
+      "eventType": "communication_received",
+      "description": "Zuri heard \"Taa!\" from Taru.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "social": 89.6572646509994
+      },
+      "outcome": "signal_received"
+    },
+    {
+      "sequence": 40,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1743.4650655,
+      "day": 2,
+      "timeFormatted": "11:03",
+      "realTimestamp": "2026-12-02T09:01:55.168Z",
+      "eventType": "interaction_peer",
+      "description": "Zuri interacted vocally with Taru.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 38.84885155119922,
+        "thirst": 35.222467550737115,
+        "energy": 69.29781215600082,
+        "safety": 87.57346244750015,
+        "social": 89.65026465099939,
+        "curiosity": 4.403057837400021,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 343.99443779709037,
+        "y": 651.7915005836176
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 39.77925110469907,
+        "thirst": 35.997800511987016,
+        "energy": 68.05727941800097,
+        "safety": 90.00489870350013,
+        "social": 100,
+        "curiosity": 8.000602777600097,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 356.0326199765317,
+        "y": 626.7981661715079
+      },
+      "outcome": "socialized"
+    },
+    {
+      "sequence": 41,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1743.4650655,
+      "day": 2,
+      "timeFormatted": "11:03",
+      "realTimestamp": "2026-12-02T09:01:55.170Z",
+      "eventType": "relationship_changed",
+      "description": "Zuri trust toward taru-6 shifted (0.00 -> 0.14).",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": {
+        "peerTrustCount": 2
+      },
+      "afterState": {
+        "peerTrustCount": 3
+      },
+      "outcome": "trust_increased"
+    },
+    {
+      "sequence": 42,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1743.9059452,
+      "day": 2,
+      "timeFormatted": "11:03",
+      "realTimestamp": "2026-12-02T09:01:55.623Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from vocalize (\"Signal to Taru\") to experiment (\"Experiment with branch & Riverbank Reeds\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "vocalize",
+        "phase": "deciding",
+        "goalLabel": "Signal to Taru",
+        "energy": 67.92438032000103,
+        "hunger": 39.878925428199025,
+        "thirst": 36.08086244823697
+      },
+      "afterState": {
+        "activity": "experiment",
+        "phase": "moving",
+        "goalLabel": "Experiment with branch & Riverbank Reeds",
+        "energy": 67.90738032000104,
+        "hunger": 39.89167542819902,
+        "thirst": 36.09148744823697
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 43,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1744.0352033,
+      "day": 2,
+      "timeFormatted": "11:04",
+      "realTimestamp": "2026-12-02T09:01:55.752Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to muddy riverbank.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "shallow_crossing",
+        "x": 352.96524110160107,
+        "y": 624.0454766602397
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 351.03018406961945,
+        "y": 622.3089415229682
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 44,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1747.600933,
+      "day": 2,
+      "timeFormatted": "11:07",
+      "realTimestamp": "2026-12-02T09:01:59.317Z",
+      "eventType": "discovery_made",
+      "description": "Zuri wove branches and foliage into a sheltered resting hollow.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "health": 100,
+        "energy": 66.6680844680012,
+        "hunger": 40.88714370699887,
+        "thirst": 36.92104434723684,
+        "safety": 91.37821955750012,
+        "social": 99.05008036599988,
+        "curiosity": 0,
+        "ageSeconds": 56.70321769999997,
+        "ageScale": 0.8280438612399553,
+        "x": 331.5148040301944,
+        "y": 603.4436202352792,
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "activity": "experiment",
+        "phase": "acting",
+        "goalLabel": "Experiment with branch & Riverbank Reeds",
+        "posture": "crouch",
+        "expressionState": "Keen",
+        "hasTool": false,
+        "carrying": "branch",
+        "sicknessTimer": 0,
+        "gestationTimer": 0,
+        "discoveriesCount": 2,
+        "beliefCount": 9,
+        "wordCount": 0,
+        "peerTrustCount": 3
+      },
+      "outcome": "discovery"
+    },
+    {
+      "sequence": 45,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1747.600933,
+      "day": 2,
+      "timeFormatted": "11:07",
+      "realTimestamp": "2026-12-02T09:01:59.320Z",
+      "eventType": "discovery_made",
+      "description": "Zuri wove branches and foliage into a sheltered resting hollow.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 40.127662518999024,
+        "thirst": 36.28814335723698,
+        "energy": 67.68072605200106,
+        "safety": 89.55396013850016,
+        "social": 99.60749558900005,
+        "curiosity": 9.092607539000074,
+        "carrying": "branch",
+        "hasTool": false,
+        "inCave": false,
+        "x": 331.5148040301944,
+        "y": 603.4436202352792
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 40.89989370699887,
+        "thirst": 36.931669347236834,
+        "energy": 66.6510844680012,
+        "safety": 91.32871955750012,
+        "social": 99.02758036599988,
+        "curiosity": 0,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 331.5148040301944,
+        "y": 603.4436202352792
+      },
+      "outcome": "shelter"
+    },
+    {
+      "sequence": 46,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1747.600933,
+      "day": 2,
+      "timeFormatted": "11:07",
+      "realTimestamp": "2026-12-02T09:01:59.323Z",
+      "eventType": "inventory_changed",
+      "description": "Zuri carried item changed: branch -> none.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "carrying": "branch"
+      },
+      "afterState": {
+        "carrying": null
+      },
+      "outcome": "item_released"
+    },
+    {
+      "sequence": 47,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1747.600933,
+      "day": 2,
+      "timeFormatted": "11:07",
+      "realTimestamp": "2026-12-02T09:01:59.323Z",
+      "eventType": "discovery_made",
+      "description": "Zuri recorded a personal discovery (total 3).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "discoveriesCount": 2,
+        "beliefCount": 9
+      },
+      "afterState": {
+        "discoveriesCount": 3,
+        "beliefCount": 10
+      },
+      "outcome": "discovery_recorded"
+    },
+    {
+      "sequence": 48,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1748.3268911999999,
+      "day": 2,
+      "timeFormatted": "11:08",
+      "realTimestamp": "2026-12-02T09:02:00.030Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from experiment (\"Experiment with branch & Riverbank Reeds\") to consume (\"Taste Woven Branch Hollow\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "experiment",
+        "phase": "deciding",
+        "goalLabel": "Experiment with branch & Riverbank Reeds",
+        "energy": 66.4093420880013,
+        "hunger": 41.081200491998814,
+        "thirst": 37.08275833473679
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "acting",
+        "goalLabel": "Taste Woven Branch Hollow",
+        "energy": 66.40425868000129,
+        "hunger": 41.085013047998814,
+        "thirst": 37.085935464736785
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 49,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1750.9387613,
+      "day": 2,
+      "timeFormatted": "11:10",
+      "realTimestamp": "2026-12-02T09:02:02.655Z",
+      "eventType": "resource_failed",
+      "description": "Zuri tried biting Woven Branch Hollow, but it was inedible.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 41.085013047998814,
+        "thirst": 37.085935464736785,
+        "energy": 66.40425868000129,
+        "safety": 91.62636241950004,
+        "social": 98.700899176,
+        "curiosity": 0.7157947851998789,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 331.5148040301944,
+        "y": 603.4436202352792
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 41.7510399234987,
+        "thirst": 37.6409578609867,
+        "energy": 65.5162228460014,
+        "safety": 92.69722916050002,
+        "social": 97.52555763100018,
+        "curiosity": 3.2910987037999573,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 331.5148040301944,
+        "y": 603.4436202352792
+      },
+      "outcome": "consume_failed"
+    },
+    {
+      "sequence": 50,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1751.8653970999999,
+      "day": 2,
+      "timeFormatted": "11:11",
+      "realTimestamp": "2026-12-02T09:02:03.568Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste Woven Branch Hollow\") to consume (\"Taste Wet Clay Mudbank\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Woven Branch Hollow",
+        "energy": 65.2060461500015,
+        "hunger": 41.98367244549862,
+        "thirst": 37.834818295986636
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Wet Clay Mudbank",
+        "energy": 65.20116667400147,
+        "hunger": 41.98733205249864,
+        "thirst": 37.837867968486655
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 51,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1756.1204579999999,
+      "day": 2,
+      "timeFormatted": "11:16",
+      "realTimestamp": "2026-12-02T09:02:07.836Z",
+      "eventType": "resource_failed",
+      "description": "Zuri tried biting Wet Clay Mudbank, but it was inedible.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 42.52484310369863,
+        "thirst": 38.28579384448667,
+        "energy": 64.68491312200152,
+        "safety": 92.65516194650014,
+        "social": 96.42529476100043,
+        "curiosity": 5.7018969034000175,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 253.579669727753,
+        "y": 600.0553035647076
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 43.222693469198454,
+        "thirst": 38.86733581573653,
+        "energy": 63.75444596800162,
+        "safety": 89.94586052750044,
+        "social": 95.19379411600072,
+        "curiosity": 8.400251649999916,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 253.579669727753,
+        "y": 600.0553035647076
+      },
+      "outcome": "consume_failed"
+    },
+    {
+      "sequence": 52,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1756.9073827,
+      "day": 2,
+      "timeFormatted": "11:16",
+      "realTimestamp": "2026-12-02T09:02:08.610Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste Wet Clay Mudbank\") to consume (\"Taste Riverbank Reeds\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Wet Clay Mudbank",
+        "energy": 63.49146977200156,
+        "hunger": 43.41992561619846,
+        "thirst": 39.031695938236524
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Riverbank Reeds",
+        "energy": 63.48689157000157,
+        "hunger": 43.42335926769845,
+        "thirst": 39.03455731448651
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 53,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1760.2109853,
+      "day": 2,
+      "timeFormatted": "11:20",
+      "realTimestamp": "2026-12-02T09:02:11.928Z",
+      "eventType": "resource_consumed",
+      "description": "Zuri drank clear water at Riverbank Reeds.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "health": 100,
+        "energy": 62.380666686001405,
+        "hunger": 44.335132046198325,
+        "thirst": 39.79436796323641,
+        "safety": 85.94573850050068,
+        "social": 93.375556831001,
+        "curiosity": 12.384211567800026,
+        "ageSeconds": 69.31326999999995,
+        "ageScale": 0.8431759239999455,
+        "x": 292.881580329763,
+        "y": 614.6354163484904,
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "activity": "consume",
+        "phase": "acting",
+        "goalLabel": "Taste Riverbank Reeds",
+        "posture": "sit",
+        "expressionState": "Excited",
+        "hasTool": false,
+        "carrying": null,
+        "sicknessTimer": 0,
+        "gestationTimer": 0,
+        "discoveriesCount": 3,
+        "beliefCount": 12,
+        "wordCount": 0,
+        "peerTrustCount": 3
+      },
+      "outcome": "food"
+    },
+    {
+      "sequence": 54,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1760.2109853,
+      "day": 2,
+      "timeFormatted": "11:20",
+      "realTimestamp": "2026-12-02T09:02:11.930Z",
+      "eventType": "resource_consumed",
+      "description": "Zuri drank clear water at Riverbank Reeds.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 43.71694368069849,
+        "thirst": 39.27921099198656,
+        "energy": 63.20491784000147,
+        "safety": 88.34576391950031,
+        "social": 94.46647747600072,
+        "curiosity": 9.993883221200168,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 292.881580329763,
+        "y": 614.6354163484904
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 44.34788204619832,
+        "thirst": 35.80499296323641,
+        "energy": 66.36366668600141,
+        "safety": 85.89623850050069,
+        "social": 93.35305683100101,
+        "curiosity": 12.433511567800027,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 292.881580329763,
+        "y": 614.6354163484904
+      },
+      "outcome": "hydrated"
+    },
+    {
+      "sequence": 55,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1760.2109853,
+      "day": 2,
+      "timeFormatted": "11:20",
+      "realTimestamp": "2026-12-02T09:02:11.932Z",
+      "eventType": "discovery_made",
+      "description": "Zuri recorded a personal discovery (total 4).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "discoveriesCount": 3,
+        "beliefCount": 12
+      },
+      "afterState": {
+        "discoveriesCount": 4,
+        "beliefCount": 13
+      },
+      "outcome": "discovery_recorded"
+    },
+    {
+      "sequence": 56,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1761.0204990999998,
+      "day": 2,
+      "timeFormatted": "11:21",
+      "realTimestamp": "2026-12-02T09:02:12.739Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste Riverbank Reeds\") to consume (\"Taste Clear Freshwater Edge\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Riverbank Reeds",
+        "energy": 66.10543199400149,
+        "hunger": 44.54155806519825,
+        "thirst": 35.96638964573635
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Clear Freshwater Edge",
+        "energy": 66.0884319940015,
+        "hunger": 44.55430806519825,
+        "thirst": 35.97701464573635
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 57,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1762.1338124,
+      "day": 2,
+      "timeFormatted": "11:22",
+      "realTimestamp": "2026-12-02T09:02:13.836Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to shallow crossing.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 342.1042236725507,
+        "y": 623.3258103585517
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "shallow_crossing",
+        "x": 342.2711719599628,
+        "y": 624.0896879765809
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 58,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1763.3867942999998,
+      "day": 2,
+      "timeFormatted": "11:23",
+      "realTimestamp": "2026-12-02T09:02:15.105Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to muddy riverbank.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "shallow_crossing",
+        "x": 338.3736587295536,
+        "y": 678.0417039103123
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 335.8187834016333,
+        "y": 678.5240026339104
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 59,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1768.2374383999997,
+      "day": 2,
+      "timeFormatted": "11:28",
+      "realTimestamp": "2026-12-02T09:02:19.955Z",
+      "eventType": "resource_consumed",
+      "description": "Zuri drank clear water at Clear Freshwater Edge.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "health": 100,
+        "energy": 63.65167263200185,
+        "hunger": 46.756706377297945,
+        "thirst": 37.81234657248616,
+        "safety": 79.72179633150152,
+        "social": 89.76365293600179,
+        "curiosity": 20.29829432439978,
+        "ageSeconds": 77.33972309999974,
+        "ageScale": 0.8528076677199393,
+        "x": 269.45774615204544,
+        "y": 695.6098272356013,
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "activity": "consume",
+        "phase": "acting",
+        "goalLabel": "Taste Clear Freshwater Edge",
+        "posture": "crouch",
+        "expressionState": "Excited",
+        "hasTool": false,
+        "carrying": null,
+        "sicknessTimer": 0,
+        "gestationTimer": 0,
+        "discoveriesCount": 4,
+        "beliefCount": 13,
+        "wordCount": 0,
+        "peerTrustCount": 3
+      },
+      "outcome": "food"
+    },
+    {
+      "sequence": 60,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1768.2374383999997,
+      "day": 2,
+      "timeFormatted": "11:28",
+      "realTimestamp": "2026-12-02T09:02:19.958Z",
+      "eventType": "resource_consumed",
+      "description": "Zuri drank clear water at Clear Freshwater Edge.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 45.89460495279817,
+        "thirst": 37.093928718736336,
+        "energy": 64.80114119800169,
+        "safety": 83.06877833250104,
+        "social": 91.2850083910014,
+        "curiosity": 16.964835483000034,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 269.45774615204544,
+        "y": 695.6098272356013
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 46.76945637729794,
+        "thirst": 0,
+        "energy": 67.63467263200184,
+        "safety": 79.67229633150153,
+        "social": 89.7411529360018,
+        "curiosity": 20.34759432439978,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 269.45774615204544,
+        "y": 695.6098272356013
+      },
+      "outcome": "hydrated"
+    },
+    {
+      "sequence": 61,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1768.2374383999997,
+      "day": 2,
+      "timeFormatted": "11:28",
+      "realTimestamp": "2026-12-02T09:02:19.960Z",
+      "eventType": "discovery_made",
+      "description": "Zuri recorded a personal discovery (total 5).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "discoveriesCount": 4,
+        "beliefCount": 13
+      },
+      "afterState": {
+        "discoveriesCount": 5,
+        "beliefCount": 14
+      },
+      "outcome": "discovery_recorded"
+    },
+    {
+      "sequence": 62,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1768.8204849,
+      "day": 2,
+      "timeFormatted": "11:28",
+      "realTimestamp": "2026-12-02T09:02:20.523Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste Clear Freshwater Edge\") to vocalize (\"Signal to Taru\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Clear Freshwater Edge",
+        "energy": 67.44172841200188,
+        "hunger": 46.91416454229792,
+        "thirst": 0.12059013750000813
+      },
+      "afterState": {
+        "activity": "vocalize",
+        "phase": "moving",
+        "goalLabel": "Signal to Taru",
+        "energy": 67.43643682200178,
+        "hunger": 46.91813323479799,
+        "thirst": 0.1238973812500677
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 63,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1770.1907095,
+      "day": 2,
+      "timeFormatted": "11:30",
+      "realTimestamp": "2026-12-02T09:02:21.893Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to shallow crossing.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 335.41575050662675,
+        "y": 681.4493474022303
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "shallow_crossing",
+        "x": 336.1847216734821,
+        "y": 681.3195158585488
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 64,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1771.4570231999999,
+      "day": 2,
+      "timeFormatted": "11:31",
+      "realTimestamp": "2026-12-02T09:02:23.174Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to muddy riverbank.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "shallow_crossing",
+        "x": 343.98231103312776,
+        "y": 624.0645749769213
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 343.98801390071424,
+        "y": 621.464581231294
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 65,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1772.0906992999999,
+      "day": 2,
+      "timeFormatted": "11:32",
+      "realTimestamp": "2026-12-02T09:02:23.807Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to bushland.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "muddy_riverbank",
+        "x": 334.5296187112648,
+        "y": 592.6248256182612
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "bushland",
+        "x": 333.71937522267166,
+        "y": 590.1542982475987
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 66,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1772.9615799,
+      "day": 2,
+      "timeFormatted": "11:32",
+      "realTimestamp": "2026-12-02T09:02:24.728Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to open grassland.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "bushland",
+        "x": 320.4171120014209,
+        "y": 549.594138440675
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "open_grassland",
+        "x": 319.60686851282776,
+        "y": 547.1236110700125
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 67,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1775.3119128,
+      "day": 2,
+      "timeFormatted": "11:35",
+      "realTimestamp": "2026-12-02T09:02:27.028Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to dense forest.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "open_grassland",
+        "x": 288.67298492330525,
+        "y": 434.38740597379007
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 287.45058018848334,
+        "y": 432.0926888530353
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 68,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1775.3257867,
+      "day": 2,
+      "timeFormatted": "11:35",
+      "realTimestamp": "2026-12-02T09:02:27.029Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to forest clearing.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 287.45058018848334,
+        "y": 432.0926888530353
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 287.1113897674778,
+        "y": 431.4559553358089
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 69,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1776.1527016,
+      "day": 2,
+      "timeFormatted": "11:36",
+      "realTimestamp": "2026-12-02T09:02:27.855Z",
+      "eventType": "communication_sent",
+      "description": "Zuri vocalized \"Aah!\" to Taru.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "social": 86.77842827400218,
+        "expressionState": "Warm"
+      },
+      "outcome": "peer-greeting"
+    },
+    {
+      "sequence": 70,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1776.1527016,
+      "day": 2,
+      "timeFormatted": "11:36",
+      "realTimestamp": "2026-12-02T09:02:27.858Z",
+      "eventType": "communication_received",
+      "description": "Zuri heard \"Taa!\" from Taru.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "social": 86.77842827400218
+      },
+      "outcome": "signal_received"
+    },
+    {
+      "sequence": 71,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1779.7549276999998,
+      "day": 2,
+      "timeFormatted": "11:39",
+      "realTimestamp": "2026-12-02T09:02:31.471Z",
+      "eventType": "interaction_peer",
+      "description": "Zuri interacted vocally with Taru.",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 49.51373794659771,
+        "thirst": 2.286901307750034,
+        "energy": 64.94348314400231,
+        "safety": 80.96588062350153,
+        "social": 86.77635813600217,
+        "curiosity": 28.15204383959985,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 266.22305683782145,
+        "y": 403.0312194434731
+      },
+      "afterState": {
+        "health": 100,
+        "hunger": 50.43230560209751,
+        "thirst": 3.0523743540000114,
+        "energy": 63.718726270002456,
+        "safety": 92.85322675350143,
+        "social": 100,
+        "curiosity": 31.703838774199653,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 267.89661973989945,
+        "y": 406.0822541864608
+      },
+      "outcome": "socialized"
+    },
+    {
+      "sequence": 72,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1779.7549276999998,
+      "day": 2,
+      "timeFormatted": "11:39",
+      "realTimestamp": "2026-12-02T09:02:31.473Z",
+      "eventType": "language_learned",
+      "description": "Zuri expanded shared proto-vocabulary (0 -> 1 concepts).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "wordCount": 0
+      },
+      "afterState": {
+        "wordCount": 1
+      },
+      "outcome": "vocabulary_grew"
+    },
+    {
+      "sequence": 73,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1779.7549276999998,
+      "day": 2,
+      "timeFormatted": "11:39",
+      "realTimestamp": "2026-12-02T09:02:31.473Z",
+      "eventType": "discovery_made",
+      "description": "Zuri recorded a personal discovery (total 6).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "discoveriesCount": 5,
+        "beliefCount": 14
+      },
+      "afterState": {
+        "discoveriesCount": 6,
+        "beliefCount": 14
+      },
+      "outcome": "discovery_recorded"
+    },
+    {
+      "sequence": 74,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1779.7549276999998,
+      "day": 2,
+      "timeFormatted": "11:39",
+      "realTimestamp": "2026-12-02T09:02:31.473Z",
+      "eventType": "relationship_changed",
+      "description": "Zuri trust toward taru-6 shifted (0.14 -> 0.28).",
+      "involvedAgentIds": [
+        "zuri-9",
+        "taru-6"
+      ],
+      "beforeState": {
+        "peerTrustCount": 3
+      },
+      "afterState": {
+        "peerTrustCount": 3
+      },
+      "outcome": "trust_increased"
+    },
+    {
+      "sequence": 75,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1780.4022841,
+      "day": 2,
+      "timeFormatted": "11:40",
+      "realTimestamp": "2026-12-02T09:02:32.119Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from vocalize (\"Signal to Taru\") to consume (\"Taste Fallen Zuri\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "vocalize",
+        "phase": "deciding",
+        "goalLabel": "Signal to Taru",
+        "energy": 63.515625094002345,
+        "hunger": 50.584631484097535,
+        "thirst": 3.1793125890000686
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Fallen Zuri",
+        "energy": 63.49862509400234,
+        "hunger": 50.59738148409753,
+        "thirst": 3.1899375890000687
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 76,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1781.0462384,
+      "day": 2,
+      "timeFormatted": "11:41",
+      "realTimestamp": "2026-12-02T09:02:32.749Z",
+      "eventType": "health_changed",
+      "description": "Zuri health dropped (100.0 -> 94.0).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 100,
+        "hunger": 50.82052357869742,
+        "thirst": 3.3758893344999867
+      },
+      "afterState": {
+        "health": 94.00884611000009,
+        "hunger": 50.82534130629747,
+        "thirst": 3.3799041075000256
+      },
+      "outcome": "health_damaged"
+    },
+    {
+      "sequence": 77,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1782.5546551999998,
+      "day": 2,
+      "timeFormatted": "11:42",
+      "realTimestamp": "2026-12-02T09:02:34.322Z",
+      "eventType": "health_changed",
+      "description": "Zuri health dropped (95.0 -> 89.0).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 94.95681703000002,
+        "hunger": 51.34162085349738,
+        "thirst": 3.81013706349999
+      },
+      "afterState": {
+        "health": 88.98931703000002,
+        "hunger": 51.35932085349738,
+        "thirst": 3.8248870634999896
+      },
+      "outcome": "health_damaged"
+    },
+    {
+      "sequence": 78,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1783.5034424,
+      "day": 2,
+      "timeFormatted": "11:43",
+      "realTimestamp": "2026-12-02T09:02:35.220Z",
+      "eventType": "activity_changed",
+      "description": "Zuri switched from consume (\"Taste Fallen Zuri\") to idle (\"Taste Fallen Zuri\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Fallen Zuri",
+        "energy": 62.4612312720022,
+        "hunger": 51.677491522297416,
+        "thirst": 4.090029287500047
+      },
+      "afterState": {
+        "activity": "idle",
+        "phase": "deciding",
+        "goalLabel": "Taste Fallen Zuri",
+        "energy": 62.4442312720022,
+        "hunger": 51.695191522297414,
+        "thirst": 4.1047792875000475
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 79,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1783.5034424,
+      "day": 2,
+      "timeFormatted": "11:43",
+      "realTimestamp": "2026-12-02T09:02:35.220Z",
+      "eventType": "failure_observed",
+      "description": "Zuri encountered an unreachable destination or stalled path.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "x": 256.5267996281283,
+        "y": 389.4447573444563
+      },
+      "afterState": {
+        "activity": "idle",
+        "x": 256.58641320883913,
+        "y": 389.69159745430153
+      },
+      "outcome": "navigation_failure"
+    },
+    {
+      "sequence": 80,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1784.0219369000001,
+      "day": 2,
+      "timeFormatted": "11:44",
+      "realTimestamp": "2026-12-02T09:02:35.740Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from idle (\"Taste Fallen Zuri\") to consume (\"Taste Wild Fig Tree (West)\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "idle",
+        "phase": "deciding",
+        "goalLabel": "Taste Fallen Zuri",
+        "energy": 62.28494314200215,
+        "hunger": 51.8146576197974,
+        "thirst": 4.204334368750067
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Wild Fig Tree (West)",
+        "energy": 62.267943142002146,
+        "hunger": 51.8274076197974,
+        "thirst": 4.214959368750067
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 81,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1784.0873041,
+      "day": 2,
+      "timeFormatted": "11:44",
+      "realTimestamp": "2026-12-02T09:02:35.805Z",
+      "eventType": "health_changed",
+      "description": "Zuri health dropped (90.0 -> 84.0).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 89.95303881500011,
+        "hunger": 51.83284760859735,
+        "thirst": 4.219492692750024
+      },
+      "afterState": {
+        "health": 83.98553881500011,
+        "hunger": 51.850547608597346,
+        "thirst": 4.2342426927500245
+      },
+      "outcome": "health_damaged"
+    },
+    {
+      "sequence": 82,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1785.4346707999998,
+      "day": 2,
+      "timeFormatted": "11:45",
+      "realTimestamp": "2026-12-02T09:02:37.152Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to dense forest.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 209.2351737326784,
+        "y": 358.61504175312075
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 207.45490512118192,
+        "y": 358.1821860655087
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 83,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1785.5143735,
+      "day": 2,
+      "timeFormatted": "11:45",
+      "realTimestamp": "2026-12-02T09:02:37.217Z",
+      "eventType": "action_cancelled",
+      "description": "Zuri cancelled consume: Target food or water source depleted",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 84.91313392500007,
+        "hunger": 52.35573017619724,
+        "thirst": 4.655228165749998,
+        "energy": 61.760514698002176,
+        "safety": 93.13964689350196,
+        "social": 99.1936775879996,
+        "curiosity": 37.382652332999896,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 204.97049351191592,
+        "y": 357.9743565570284
+      },
+      "afterState": {
+        "health": 84.91313392500007,
+        "hunger": 52.35573017619724,
+        "thirst": 4.655228165749998,
+        "energy": 61.760514698002176,
+        "safety": 93.13964689350196,
+        "social": 99.1936775879996,
+        "curiosity": 37.382652332999896,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 204.97049351191592,
+        "y": 357.9743565570284
+      },
+      "outcome": "cancelled"
+    },
+    {
+      "sequence": 84,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1785.5143735,
+      "day": 2,
+      "timeFormatted": "11:45",
+      "realTimestamp": "2026-12-02T09:02:37.218Z",
+      "eventType": "activity_changed",
+      "description": "Zuri switched from consume (\"Taste Wild Fig Tree (West)\") to idle (\"Taste Wild Fig Tree (West)\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Wild Fig Tree (West)",
+        "energy": 61.76558277200215,
+        "hunger": 52.35045341679727,
+        "thirst": 4.650830866250023
+      },
+      "afterState": {
+        "activity": "idle",
+        "phase": "acting",
+        "goalLabel": "Taste Wild Fig Tree (West)",
+        "energy": 61.760514698002176,
+        "hunger": 52.35573017619724,
+        "thirst": 4.655228165749998
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 85,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1785.5643734999999,
+      "day": 2,
+      "timeFormatted": "11:45",
+      "realTimestamp": "2026-12-02T09:02:37.280Z",
+      "eventType": "action_completed",
+      "description": "Zuri completed idle (Wild Fig Tree (West)).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 84.94563392500007,
+        "hunger": 52.36848017619724,
+        "thirst": 4.665853165749998,
+        "energy": 61.74351469800217,
+        "safety": 93.30464689350197,
+        "social": 99.1866775879996,
+        "curiosity": 37.4319523329999,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 204.97049351191592,
+        "y": 357.9743565570284
+      },
+      "afterState": {
+        "health": 84.94563392500007,
+        "hunger": 52.36848017619724,
+        "thirst": 4.665853165749998,
+        "energy": 61.74351469800217,
+        "safety": 93.30464689350197,
+        "social": 99.1866775879996,
+        "curiosity": 37.4319523329999,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 204.97049351191592,
+        "y": 357.9743565570284
+      },
+      "outcome": "completed"
+    },
+    {
+      "sequence": 86,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1785.6914657999998,
+      "day": 2,
+      "timeFormatted": "11:45",
+      "realTimestamp": "2026-12-02T09:02:37.409Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to forest clearing.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 207.54569286750615,
+        "y": 358.10082148599713
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 208.72581746786437,
+        "y": 358.1754988162504
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 87,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1786.3398267999999,
+      "day": 2,
+      "timeFormatted": "11:46",
+      "realTimestamp": "2026-12-02T09:02:38.105Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from idle (\"Taste Wild Fig Tree (West)\") to consume (\"Taste Fallen Koda\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "idle",
+        "phase": "deciding",
+        "goalLabel": "Taste Wild Fig Tree (West)",
+        "energy": 61.49686057600215,
+        "hunger": 52.55347076769719,
+        "thirst": 4.820011991999995
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Fallen Koda",
+        "energy": 61.479860576002146,
+        "hunger": 52.56622076769719,
+        "thirst": 4.830636991999995
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 88,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1789.8494210000001,
+      "day": 2,
+      "timeFormatted": "11:49",
+      "realTimestamp": "2026-12-02T09:02:41.567Z",
+      "eventType": "resource_failed",
+      "description": "Zuri tried biting Fallen Koda, but it was inedible.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 85.78208408500006,
+        "hunger": 52.74725392509719,
+        "thirst": 4.981497956500006,
+        "energy": 61.305986922002106,
+        "safety": 97.55124001350211,
+        "social": 99.0065190919995,
+        "curiosity": 38.70078288339996,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 243.7841968132182,
+        "y": 372.41762549887056
+      },
+      "afterState": {
+        "health": 87.73091480000022,
+        "hunger": 53.51179520559711,
+        "thirst": 5.618615690250063,
+        "energy": 60.28659854800186,
+        "safety": 100,
+        "social": 98.5867709379992,
+        "curiosity": 41.65700916800032,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 244.27871487855003,
+        "y": 371.3387124995995
+      },
+      "outcome": "consume_failed"
+    },
+    {
+      "sequence": 89,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1790.3689986999998,
+      "day": 2,
+      "timeFormatted": "11:50",
+      "realTimestamp": "2026-12-02T09:02:42.087Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste Fallen Koda\") to consume (\"Taste West Clearing Flint\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Fallen Koda",
+        "energy": 60.12694213000196,
+        "hunger": 53.63153751909701,
+        "thirst": 5.718400951499994
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste West Clearing Flint",
+        "energy": 60.109942130001954,
+        "hunger": 53.644287519097006,
+        "thirst": 5.729025951499994
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 90,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1791.2218415999998,
+      "day": 2,
+      "timeFormatted": "11:51",
+      "realTimestamp": "2026-12-02T09:02:42.924Z",
+      "eventType": "health_changed",
+      "description": "Zuri health dropped (88.6 -> 82.6).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 88.61388988000012,
+        "hunger": 53.941238826097035,
+        "thirst": 5.976485374000044
+      },
+      "afterState": {
+        "health": 82.62298819000002,
+        "hunger": 53.94619390569697,
+        "thirst": 5.980614606999995
+      },
+      "outcome": "health_damaged"
+    },
+    {
+      "sequence": 91,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1792.7482649,
+      "day": 2,
+      "timeFormatted": "11:52",
+      "realTimestamp": "2026-12-02T09:02:44.466Z",
+      "eventType": "health_changed",
+      "description": "Zuri health dropped (83.6 -> 77.6).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 83.58266333500022,
+        "hunger": 54.32904941829699,
+        "thirst": 6.299660867500081
+      },
+      "afterState": {
+        "health": 77.61516333500022,
+        "hunger": 54.341799418296986,
+        "thirst": 6.310285867500081
+      },
+      "outcome": "health_damaged"
+    },
+    {
+      "sequence": 92,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1794.2137711,
+      "day": 2,
+      "timeFormatted": "11:54",
+      "realTimestamp": "2026-12-02T09:02:45.932Z",
+      "eventType": "resource_failed",
+      "description": "Zuri tried biting West Clearing Flint, but it was inedible.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 82.66479547500016,
+        "hunger": 53.96896279629705,
+        "thirst": 5.999588682500059,
+        "energy": 59.79810711800183,
+        "safety": 99.78854598999986,
+        "social": 98.38562740799908,
+        "curiosity": 43.07363431500026,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 246.41914502404893,
+        "y": 387.40459772882934
+      },
+      "afterState": {
+        "health": 78.5677423650002,
+        "hunger": 54.71550349929691,
+        "thirst": 6.621705935000071,
+        "energy": 58.80271951400169,
+        "safety": 91.88399736999955,
+        "social": 97.97576192399887,
+        "curiosity": 45.96025836660039,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 246.54795315833098,
+        "y": 387.18157402874436
+      },
+      "outcome": "consume_failed"
+    },
+    {
+      "sequence": 93,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1794.2793755,
+      "day": 2,
+      "timeFormatted": "11:54",
+      "realTimestamp": "2026-12-02T09:02:45.994Z",
+      "eventType": "health_changed",
+      "description": "Zuri health dropped (78.6 -> 72.6).",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 78.57788522500019,
+        "hunger": 54.719482621296905,
+        "thirst": 6.625021870000067
+      },
+      "afterState": {
+        "health": 72.61038522500019,
+        "hunger": 54.7322326212969,
+        "thirst": 6.635646870000067
+      },
+      "outcome": "health_damaged"
+    },
+    {
+      "sequence": 94,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1795.1184414,
+      "day": 2,
+      "timeFormatted": "11:55",
+      "realTimestamp": "2026-12-02T09:02:46.821Z",
+      "eventType": "decision_changed",
+      "description": "Zuri switched from consume (\"Taste West Clearing Flint\") to consume (\"Taste Thicket Stick\").",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste West Clearing Flint",
+        "energy": 58.50036458600167,
+        "hunger": 54.94226969529685,
+        "thirst": 6.810677765000057
+      },
+      "afterState": {
+        "activity": "consume",
+        "phase": "moving",
+        "goalLabel": "Taste Thicket Stick",
+        "energy": 58.49513161200169,
+        "hunger": 54.94619442579683,
+        "thirst": 6.813948373750045
+      },
+      "outcome": "behavior_updated"
+    },
+    {
+      "sequence": 95,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1795.7405519000001,
+      "day": 2,
+      "timeFormatted": "11:55",
+      "realTimestamp": "2026-12-02T09:02:47.456Z",
+      "eventType": "environment_changed",
+      "description": "Zuri moved to dense forest.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "inCave": false,
+        "biome": "forest_clearing",
+        "x": 247.93679306614692,
+        "y": 414.19147826793335
+      },
+      "afterState": {
+        "inCave": false,
+        "biome": "dense_forest",
+        "x": 247.0849856771566,
+        "y": 416.647984765393
+      },
+      "outcome": "entered_biome"
+    },
+    {
+      "sequence": 96,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1799.6194784,
+      "day": 2,
+      "timeFormatted": "11:59",
+      "realTimestamp": "2026-12-02T09:02:51.337Z",
+      "eventType": "resource_failed",
+      "description": "Zuri tried biting Thicket Stick, but it was inedible.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": {
+        "health": 74.02511848000012,
+        "hunger": 55.41965059299676,
+        "thirst": 7.208495179750036,
+        "energy": 58.040399700001636,
+        "safety": 92.49188671999946,
+        "social": 97.66186552999874,
+        "curiosity": 48.1709858272003,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 234.0435255528281,
+        "y": 450.6690802094047
+      },
+      "afterState": {
+        "health": 76.08145211000017,
+        "hunger": 56.22636609399661,
+        "thirst": 7.880758097250063,
+        "energy": 56.96477903200144,
+        "safety": 100,
+        "social": 97.2189629019985,
+        "curiosity": 51.290285764400494,
+        "carrying": null,
+        "hasTool": false,
+        "inCave": false,
+        "x": 234.0435255528281,
+        "y": 450.6690802094047
+      },
+      "outcome": "consume_failed"
+    },
+    {
+      "sequence": 97,
+      "agentId": "zuri-9",
+      "agentName": "Zuri",
+      "monitorId": "mon-zuri-9",
+      "simSeconds": 1800,
+      "day": 2,
+      "timeFormatted": "12:00",
+      "realTimestamp": "2026-12-02T09:02:51.729Z",
+      "eventType": "monitor_finalized",
+      "description": "Monitoring concluded at simulation end for Zuri (zuri-9); 96 observations recorded.",
+      "involvedAgentIds": [
+        "zuri-9"
+      ],
+      "beforeState": null,
+      "afterState": {
+        "health": 76.33440260000015,
+        "energy": 56.83246646800143,
+        "hunger": 56.32560051699659,
+        "thirst": 7.9634534497500615,
+        "safety": 100,
+        "social": 97.16448125799847,
+        "curiosity": 51.67399220000049,
+        "ageSeconds": 109.16091769999991,
+        "ageScale": 0.8909931012399132,
+        "x": 234.0435255528281,
+        "y": 450.6690802094047,
+        "inCave": false,
+        "biome": "dense_forest",
+        "activity": "consume",
+        "phase": "deciding",
+        "goalLabel": "Taste Thicket Stick",
+        "posture": "idle",
+        "expressionState": "Excited",
+        "hasTool": false,
+        "carrying": null,
+        "sicknessTimer": 0,
+        "gestationTimer": 0,
+        "discoveriesCount": 6,
+        "beliefCount": 18,
+        "wordCount": 1,
+        "peerTrustCount": 3
+      },
+      "outcome": "finalized_alive"
+    }
+  ],
+  "samples": [
+    {
+      "simSeconds": 1690.8477153,
+      "day": 2,
+      "timeFormatted": "10:10",
+      "realTimestamp": "2026-12-02T09:01:02.573Z",
+      "health": 100,
+      "energy": 90,
+      "hunger": 25,
+      "thirst": 25,
+      "safety": 80,
+      "social": 72,
+      "curiosity": 70,
+      "ageSeconds": 0,
+      "x": 296,
+      "y": 312,
+      "inCave": false,
+      "biome": "forest_clearing",
+      "activity": "idle",
+      "discoveriesCount": 0,
+      "beliefCount": 0,
+      "wordCount": 0,
+      "peerTrust": {}
+    },
+    {
+      "simSeconds": 1700.8601515999999,
+      "day": 2,
+      "timeFormatted": "10:20",
+      "realTimestamp": "2026-12-02T09:01:12.586Z",
+      "health": 100,
+      "energy": 85.19,
+      "hunger": 27.88,
+      "thirst": 27.04,
+      "safety": 84.06,
+      "social": 99.95,
+      "curiosity": 79.87,
+      "ageSeconds": 10.01,
+      "x": 222,
+      "y": 355.1,
+      "inCave": false,
+      "biome": "forest_clearing",
+      "activity": "vocalize",
+      "discoveriesCount": 1,
+      "beliefCount": 2,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14
+      }
+    },
+    {
+      "simSeconds": 1710.8995358,
+      "day": 2,
+      "timeFormatted": "10:30",
+      "realTimestamp": "2026-12-02T09:01:22.623Z",
+      "health": 100,
+      "energy": 80.38,
+      "hunger": 30.52,
+      "thirst": 28.91,
+      "safety": 88.12,
+      "social": 98.55,
+      "curiosity": 52.77,
+      "ageSeconds": 20.05,
+      "x": 201.5,
+      "y": 363.3,
+      "inCave": false,
+      "biome": "dense_forest",
+      "activity": "experiment",
+      "discoveriesCount": 1,
+      "beliefCount": 4,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04
+      }
+    },
+    {
+      "simSeconds": 1720.9196325999999,
+      "day": 2,
+      "timeFormatted": "10:40",
+      "realTimestamp": "2026-12-02T09:01:32.695Z",
+      "health": 100,
+      "energy": 76.07,
+      "hunger": 33.39,
+      "thirst": 30.94,
+      "safety": 96.04,
+      "social": 96.65,
+      "curiosity": 27.8,
+      "ageSeconds": 30.07,
+      "x": 228.6,
+      "y": 455.1,
+      "inCave": false,
+      "biome": "dense_forest",
+      "activity": "experiment",
+      "discoveriesCount": 2,
+      "beliefCount": 5,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04
+      }
+    },
+    {
+      "simSeconds": 1730.9526915,
+      "day": 2,
+      "timeFormatted": "10:50",
+      "realTimestamp": "2026-12-02T09:01:42.677Z",
+      "health": 100,
+      "energy": 72.31,
+      "hunger": 36.1,
+      "thirst": 32.93,
+      "safety": 94.11,
+      "social": 93.34,
+      "curiosity": 0.76,
+      "ageSeconds": 40.1,
+      "x": 291.1,
+      "y": 500.7,
+      "inCave": false,
+      "biome": "open_grassland",
+      "activity": "experiment",
+      "discoveriesCount": 2,
+      "beliefCount": 8,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04
+      }
+    },
+    {
+      "simSeconds": 1740.9591159999998,
+      "day": 2,
+      "timeFormatted": "11:00",
+      "realTimestamp": "2026-12-02T09:01:52.675Z",
+      "health": 100,
+      "energy": 68.91,
+      "hunger": 39.14,
+      "thirst": 35.47,
+      "safety": 88.6,
+      "social": 96.73,
+      "curiosity": 5.53,
+      "ageSeconds": 50.11,
+      "x": 350.4,
+      "y": 630.2,
+      "inCave": false,
+      "biome": "shallow_crossing",
+      "activity": "vocalize",
+      "discoveriesCount": 2,
+      "beliefCount": 9,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04
+      }
+    },
+    {
+      "simSeconds": 1751.0032394,
+      "day": 2,
+      "timeFormatted": "11:11",
+      "realTimestamp": "2026-12-02T09:02:02.720Z",
+      "health": 100,
+      "energy": 65.49,
+      "hunger": 41.77,
+      "thirst": 37.65,
+      "safety": 92.72,
+      "social": 97.5,
+      "curiosity": 3.35,
+      "ageSeconds": 60.16,
+      "x": 331.5,
+      "y": 603.4,
+      "inCave": false,
+      "biome": "muddy_riverbank",
+      "activity": "consume",
+      "discoveriesCount": 3,
+      "beliefCount": 11,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04,
+        "taru-6": 0.14
+      }
+    },
+    {
+      "simSeconds": 1761.0204990999998,
+      "day": 2,
+      "timeFormatted": "11:21",
+      "realTimestamp": "2026-12-02T09:02:12.739Z",
+      "health": 100,
+      "energy": 66.09,
+      "hunger": 44.55,
+      "thirst": 35.98,
+      "safety": 85.09,
+      "social": 92.99,
+      "curiosity": 13.23,
+      "ageSeconds": 70.17,
+      "x": 292.9,
+      "y": 614.6,
+      "inCave": false,
+      "biome": "muddy_riverbank",
+      "activity": "consume",
+      "discoveriesCount": 4,
+      "beliefCount": 13,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04,
+        "taru-6": 0.14
+      }
+    },
+    {
+      "simSeconds": 1771.0228391,
+      "day": 2,
+      "timeFormatted": "11:31",
+      "realTimestamp": "2026-12-02T09:02:22.725Z",
+      "health": 100,
+      "energy": 66.69,
+      "hunger": 47.7,
+      "thirst": 0.77,
+      "safety": 76.91,
+      "social": 88.49,
+      "curiosity": 23.09,
+      "ageSeconds": 80.18,
+      "x": 343.9,
+      "y": 644,
+      "inCave": false,
+      "biome": "shallow_crossing",
+      "activity": "vocalize",
+      "discoveriesCount": 5,
+      "beliefCount": 14,
+      "wordCount": 0,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04,
+        "taru-6": 0.14
+      }
+    },
+    {
+      "simSeconds": 1781.0326289999998,
+      "day": 2,
+      "timeFormatted": "11:41",
+      "realTimestamp": "2026-12-02T09:02:32.748Z",
+      "health": 100,
+      "energy": 63.28,
+      "hunger": 50.82,
+      "thirst": 3.38,
+      "safety": 97.07,
+      "social": 99.82,
+      "curiosity": 32.96,
+      "ageSeconds": 90.18,
+      "x": 257.2,
+      "y": 390.4,
+      "inCave": false,
+      "biome": "forest_clearing",
+      "activity": "consume",
+      "discoveriesCount": 6,
+      "beliefCount": 14,
+      "wordCount": 1,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04,
+        "taru-6": 0.28
+      }
+    },
+    {
+      "simSeconds": 1791.0815651,
+      "day": 2,
+      "timeFormatted": "11:51",
+      "realTimestamp": "2026-12-02T09:02:42.797Z",
+      "health": 88.53,
+      "energy": 59.87,
+      "hunger": 53.9,
+      "thirst": 5.94,
+      "safety": 100,
+      "social": 98.41,
+      "curiosity": 42.87,
+      "ageSeconds": 100.23,
+      "x": 242.7,
+      "y": 378.2,
+      "inCave": false,
+      "biome": "forest_clearing",
+      "activity": "consume",
+      "discoveriesCount": 6,
+      "beliefCount": 16,
+      "wordCount": 1,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04,
+        "taru-6": 0.28
+      }
+    },
+    {
+      "simSeconds": 1800,
+      "day": 2,
+      "timeFormatted": "12:00",
+      "realTimestamp": "2026-12-02T09:02:51.729Z",
+      "health": 76.33,
+      "energy": 56.83,
+      "hunger": 56.33,
+      "thirst": 7.96,
+      "safety": 100,
+      "social": 97.16,
+      "curiosity": 51.67,
+      "ageSeconds": 109.16,
+      "x": 234,
+      "y": 450.7,
+      "inCave": false,
+      "biome": "dense_forest",
+      "activity": "consume",
+      "discoveriesCount": 6,
+      "beliefCount": 18,
+      "wordCount": 1,
+      "peerTrust": {
+        "zuri-5": 0.14,
+        "zuri": 0.04,
+        "taru-6": 0.28
+      }
+    }
+  ]
+}

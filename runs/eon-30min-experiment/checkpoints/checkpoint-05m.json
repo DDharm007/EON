@@ -1,0 +1,152 @@
+{
+  "checkpointLabel": "05:00",
+  "checkpointMinute": 5,
+  "realTimestamp": "2026-12-02T08:37:52.029Z",
+  "realElapsedSeconds": 300.05,
+  "simSeconds": 300.05,
+  "day": 1,
+  "timeFormatted": "11:00",
+  "speed": 1,
+  "status": "running",
+  "populationAlive": 3,
+  "birthsTotal": 1,
+  "deathsTotal": 0,
+  "toolsCrafted": 0,
+  "milestones": {
+    "reproduced": true,
+    "foragedWild": true,
+    "craftedTool": false,
+    "huntedOrSurvived": false,
+    "births": 1,
+    "toolsCrafted": 0,
+    "funeraryStage": "abandon",
+    "deaths": 0,
+    "scavengerOfferings": 0,
+    "burials": 0
+  },
+  "resources": {
+    "totalObjects": 266,
+    "activeObjects": 266,
+    "activeCampfires": 0,
+    "shelters": 6,
+    "fallenBodies": 0,
+    "graveMounds": 0,
+    "edibleSourcesRemainingQty": 134,
+    "waterSourcesRemainingQty": 50,
+    "stoneAndFlintRemainingQty": 29,
+    "woodAndLeavesRemainingQty": 42,
+    "wildlifeAliveTotal": 12,
+    "wildlifePreyAlive": 9,
+    "wildlifePredatorsAlive": 3
+  },
+  "monitoringIntegrity": {
+    "totalAgentsTracked": 3,
+    "totalMonitorsCreated": 3,
+    "activeMonitors": 3,
+    "preservedDeceasedMonitors": 0,
+    "oneToOneMappingsValid": true,
+    "totalRecordsLogged": 1009,
+    "totalIsolationViolationsRejected": 0,
+    "agentToMonitorMap": {
+      "kai": "mon-kai",
+      "ara": "mon-ara",
+      "taru": "mon-taru"
+    }
+  },
+  "agents": [
+    {
+      "id": "kai",
+      "name": "Kai",
+      "code": "HOM-01",
+      "sex": "male",
+      "generation": 1,
+      "ageSeconds": 480.05,
+      "health": 6.79,
+      "energy": 0,
+      "hunger": 29.42,
+      "thirst": 67.7,
+      "safety": 22.95,
+      "social": 49.53,
+      "curiosity": 100,
+      "activity": "vocalize",
+      "goalLabel": "Signal to Ara",
+      "hasTool": false,
+      "carrying": null,
+      "inCave": true,
+      "x": 709,
+      "y": 217.4,
+      "discoveriesCount": 11,
+      "beliefCount": 10,
+      "wordCount": 5,
+      "offspringIds": [
+        "taru"
+      ],
+      "peerTrust": {
+        "ara": 1,
+        "taru": 0.28
+      }
+    },
+    {
+      "id": "ara",
+      "name": "Ara",
+      "code": "HOM-02",
+      "sex": "female",
+      "generation": 1,
+      "ageSeconds": 480.05,
+      "health": 6.22,
+      "energy": 0,
+      "hunger": 36.07,
+      "thirst": 63.09,
+      "safety": 23.9,
+      "social": 50.15,
+      "curiosity": 100,
+      "activity": "idle",
+      "goalLabel": "Signal to Taru",
+      "hasTool": false,
+      "carrying": null,
+      "inCave": true,
+      "x": 1478.2,
+      "y": 392.2,
+      "discoveriesCount": 9,
+      "beliefCount": 10,
+      "wordCount": 4,
+      "offspringIds": [
+        "taru"
+      ],
+      "peerTrust": {
+        "kai": 1,
+        "taru": 0.14
+      }
+    },
+    {
+      "id": "taru",
+      "name": "Taru",
+      "code": "HOM-03",
+      "sex": "male",
+      "generation": 2,
+      "ageSeconds": 247.27,
+      "health": 42.05,
+      "energy": 53.87,
+      "hunger": 43.97,
+      "thirst": 47.96,
+      "safety": 12.82,
+      "social": 30.8,
+      "curiosity": 100,
+      "activity": "rest_ground",
+      "goalLabel": "Rest on the ground",
+      "hasTool": false,
+      "carrying": null,
+      "inCave": false,
+      "x": 1210.7,
+      "y": 631.9,
+      "discoveriesCount": 11,
+      "beliefCount": 21,
+      "wordCount": 2,
+      "offspringIds": [],
+      "peerTrust": {
+        "kai": 0.28,
+        "ara": 0.18000000000000002
+      }
+    }
+  ]
+}

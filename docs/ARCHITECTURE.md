@@ -4,10 +4,14 @@
 
 `src/simulation/` has **zero dependencies on Phaser or React**, keeping world rules, pathfinding, needs, interactions, and AI decisions completely independent of rendering:
 
-- **`src/simulation/world/`**: `WorldMap` generates the organic cave, entrance corridor, dirt trails, footprints, and water brook; `WorldObjects` defines all interactive and collidable landmarks.
-- **`src/simulation/navigation/`**: `Pathfinder` implements 8-directional A* without corner-cutting plus line-of-sight smoothing; `Steering` handles peer separation and axis-separated static tile collision clamping.
-- **`src/simulation/ai/`**: `NeedsSystem` updates hunger, energy, safety, social, and curiosity; `AgentBrain` exposes the `IAgentBrain` interface (`decideNextAction`) implemented in Stage 1 by `UtilityPersonalityBrain` so Stage 2 LLM cognition and persistent memory can replace or augment it cleanly without touching Phaser or physics.
-- **`src/simulation/interactions/`**: `InteractionSystem` executes stateful world mutations (harvesting berries, collecting/storing stones and branches, tending the campfire, eating, sharing food, sleeping, examining artifacts, and socializing) and emits factual `SimEvent` records to `EventBus`.
+- **`src/simulation/world/`**: `WorldMap` generates the organic cave, entrance corridor, dirt trails, footprints, and water brook; `WorldObjects` defines entities and objective physical properties (`nutrition`, `hydration`, `toxicity`, `flammability`, `portability`); `WorldPhysics` evaluates objective physical laws (nutrition, toxins, flint knapping, fire ignition, shelter building, wildlife contact) independently of agent knowledge.
+- **`src/simulation/navigation/`**: `Pathfinder` implements zero-allocation 8-directional A* without corner-cutting plus line-of-sight smoothing; `Steering` handles peer separation and axis-separated static tile collision clamping.
+- **`src/simulation/ai/`**:
+  - `NeedsSystem` updates biological drives (`hunger`, `thirst`, `energy`, `safety`, `social`, `curiosity`) and environmental effects (fire warmth, cave enclosure, sickness).
+  - `AgentKnowledge` & `AgentMemory` manage per-agent sensory perception, spatial memory, experiential outcome beliefs, peer trust, observational learning, and emergent proto-word associations. Agents start completely ignorant with zero shared knowledge.
+  - `EmergentAgentBrain` implements `IAgentBrain` purely from local perception, learned experience deltas, curiosity, caution, and peer observation with zero hardcoded recipes or scripted milestones.
+  - `AIProvider` & `HybridAgentBrain` add a non-blocking Stage-2 cognitive adapter with timeout, exponential retry, rate limiting, circuit breaker, prompt sanitization, and strict JSON allow-list validation.
+- **`src/simulation/interactions/`**: `InteractionSystem` executes general action primitives (`touch_examine`, `pick_up`, `consume`, `experiment`, `rest_ground`, `retreat`, `confront`, `observe_peer`, `vocalize`, `give_item`, `reproduce`), evaluates `WorldPhysics`, and feeds actual physiological outcome deltas back into `AgentKnowledge`.
 - **`src/simulation/core/`**: `SimulationEngine` steps the world via a deterministic fixed-timestep accumulator (`FIXED_DT = 0.05s`) driven by `SimulationClock`.
 
 ## Retro Pixel Rendering Layer (`src/game/`)

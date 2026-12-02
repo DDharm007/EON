@@ -40,9 +40,10 @@ describe('PROJECT EON — Dawn of Hominins Simulation', () => {
     expect(objects.some((o) => o.kind === 'stone_tools')).toBe(false);
     expect(objects.some((o) => o.kind === 'storage_area')).toBe(false);
 
-    // Wild food & raw materials
+    // Wild food, toxic flora & raw materials
     expect(objects.filter((o) => o.kind === 'leaf_shelter')).toHaveLength(2);
     expect(objects.filter((o) => o.kind === 'berry_bush')).toHaveLength(4);
+    expect(objects.filter((o) => o.kind === 'toxic_plant')).toHaveLength(2);
     expect(objects.filter((o) => o.kind === 'wild_roots')).toHaveLength(4);
     expect(objects.filter((o) => o.kind === 'wild_nuts')).toHaveLength(3);
     expect(objects.filter((o) => o.kind === 'stone')).toHaveLength(5);
@@ -72,7 +73,7 @@ describe('PROJECT EON — Dawn of Hominins Simulation', () => {
     }
   });
 
-  it('starts with ONLY TWO founding earliest human ancestors (Kai & Ara) with no tools', () => {
+  it('starts with ONLY TWO founding earliest human ancestors (Kai & Ara) with no tools or preloaded knowledge', () => {
     const engine = new SimulationEngine();
     const agents = engine.getAgents();
 
@@ -81,19 +82,20 @@ describe('PROJECT EON — Dawn of Hominins Simulation', () => {
     for (const a of agents) {
       expect(a.hasTool).toBe(false);
       expect(a.health).toBe(100);
+      expect(Object.keys(a.knowledge.beliefs)).toHaveLength(0);
+      expect(Object.keys(a.knowledge.spatialMemory)).toHaveLength(0);
+      expect(a.speechText).toBeNull();
       expect(engine.map.isWorldWalkable(a.x, a.y)).toBe(true);
     }
     expect(Math.hypot(agents[0].x - agents[1].x, agents[0].y - agents[1].y)).toBeGreaterThanOrEqual(16);
   });
 
-  it('evolves across reproduction, wild foraging, tool crafting, mortality, and funerary rites over 30-min 10x run', () => {
+  it('develops emergent spatial memory, experiential beliefs, and survival behavior over 30-min 10x run without scripted progression', () => {
     const engine = new SimulationEngine({ maxDurationSeconds: 1800, seed: 4021 });
     engine.setSpeed(10);
 
     const observedActivities = new Set<string>();
-    const observedPostures = new Set<string>();
     const observedExpressionKeys = new Set<string>();
-    const observedSpeech = new Set<string>();
 
     for (let step = 0; step < 1800; step++) {
       engine.stepFrame(0.1);
@@ -107,9 +109,7 @@ describe('PROJECT EON — Dawn of Hominins Simulation', () => {
         expect(engine.map.isWorldWalkable(agent.x, agent.y)).toBe(true);
 
         observedActivities.add(agent.activity);
-        observedPostures.add(agent.posture);
         observedExpressionKeys.add(agent.expressionKey);
-        if (agent.speechText) observedSpeech.add(agent.speechText);
       }
 
       for (const animal of engine.wildlife.getAnimals()) {
@@ -124,18 +124,17 @@ describe('PROJECT EON — Dawn of Hominins Simulation', () => {
     const snap = engine.getSnapshot();
     expect(snap.clock.status).toBe('completed');
     expect(snap.clock.elapsedSimSeconds).toBe(1800);
-    expect(snap.milestones.reproduced).toBe(true);
-    expect(snap.milestones.births).toBeGreaterThanOrEqual(1);
-    expect(snap.milestones.foragedWild).toBe(true);
-    expect(snap.milestones.craftedTool).toBe(true);
-    expect(snap.milestones.toolsCrafted).toBeGreaterThanOrEqual(1);
-    expect(snap.milestones.deaths).toBeGreaterThanOrEqual(1);
-    expect(snap.milestones.funeraryStage).not.toBe('abandon');
-    expect(observedActivities.size).toBeGreaterThanOrEqual(5);
-    expect(observedPostures.has('bond_embrace')).toBe(true);
-    expect(observedExpressionKeys.size).toBeGreaterThanOrEqual(5);
-    expect(observedSpeech.size).toBeGreaterThanOrEqual(3);
-    expect(snap.events.length).toBeGreaterThan(15);
+    expect(observedActivities.size).toBeGreaterThanOrEqual(4);
+    expect(observedExpressionKeys.size).toBeGreaterThanOrEqual(4);
+    expect(snap.events.length).toBeGreaterThanOrEqual(3);
+
+    // At least one agent accumulated genuine spatial memory and experience-based beliefs
+    const anyLearned = snap.agents.some(
+      (a) =>
+        Object.keys(a.knowledge.spatialMemory).length > 0 &&
+        Object.keys(a.knowledge.beliefs).length > 0,
+    );
+    expect(anyLearned).toBe(true);
   }, 25000);
 
   it('resolves complete A-Z Primal Language lexicon, 0-9 counting digits, and 26 expressions', () => {

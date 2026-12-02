@@ -29,6 +29,7 @@ export class CharacterRenderer {
   readonly container: Phaser.GameObjects.Container;
 
   private scene: Phaser.Scene;
+  private spriteKeyId: string;
   private def: CharacterDefinition;
   private shadow: Phaser.GameObjects.Ellipse;
   private bondRing: Phaser.GameObjects.Sprite;
@@ -44,6 +45,7 @@ export class CharacterRenderer {
   private moteSpawnCooldown = 0;
   private currentAnimKey = '';
   private hovered = false;
+  private lastBracketKey = '';
 
   constructor(
     scene: Phaser.Scene,
@@ -52,7 +54,9 @@ export class CharacterRenderer {
   ) {
     this.scene = scene;
     this.agentId = agent.id;
-    this.def = CHARACTER_DEFINITIONS.find((d) => d.id === agent.id) ?? CHARACTER_DEFINITIONS[0];
+    this.spriteKeyId = agent.visualTemplateId || agent.id;
+    this.def =
+      CHARACTER_DEFINITIONS.find((d) => d.id === this.spriteKeyId) ?? CHARACTER_DEFINITIONS[0];
 
     this.container = scene.add.container(Math.round(agent.x), Math.round(agent.y));
 
@@ -66,13 +70,13 @@ export class CharacterRenderer {
     this.selectionBox = scene.add.graphics();
     this.drawSelectionBrackets(false);
 
-    this.bodySprite = scene.add.sprite(0, 0, getBodyTextureKey(agent.id), 0);
+    this.bodySprite = scene.add.sprite(0, 0, getBodyTextureKey(this.spriteKeyId), 0);
     this.bodySprite.setOrigin(0.5, CHAR_ANCHOR_Y / CHAR_FRAME_H);
 
-    this.faceSprite = scene.add.sprite(0, -42, getFaceTextureKey(agent.id), 0);
+    this.faceSprite = scene.add.sprite(0, -42, getFaceTextureKey(this.spriteKeyId), 0);
     this.faceSprite.setOrigin(0.5, 0.5);
 
-    this.gestureSprite = scene.add.sprite(0, 0, getGestureTextureKey(agent.id), 0);
+    this.gestureSprite = scene.add.sprite(0, 0, getGestureTextureKey(this.spriteKeyId), 0);
     this.gestureSprite.setOrigin(0.5, CHAR_ANCHOR_Y / CHAR_FRAME_H);
     this.gestureSprite.setVisible(false);
 
@@ -118,14 +122,21 @@ export class CharacterRenderer {
     this.container.setInteractive(hitArea, Phaser.Geom.Rectangle.Contains);
 
     let lastClickAt = 0;
+    let pointerDownInside = false;
     this.container.on('pointerover', () => {
       this.hovered = true;
     });
     this.container.on('pointerout', () => {
       this.hovered = false;
+      pointerDownInside = false;
     });
     this.container.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       if (pointer.rightButtonDown()) return;
+      pointerDownInside = true;
+    });
+    this.container.on('pointerup', (pointer: Phaser.Input.Pointer) => {
+      if (!pointerDownInside || pointer.rightButtonReleased()) return;
+      pointerDownInside = false;
       const now = performance.now();
       const isDouble = now - lastClickAt < 340;
       lastClickAt = now;
@@ -136,6 +147,9 @@ export class CharacterRenderer {
   }
 
   private drawSelectionBrackets(selected: boolean): void {
+    const bracketKey = `${selected ? 1 : 0}_${this.hovered ? 1 : 0}`;
+    if (this.lastBracketKey === bracketKey) return;
+    this.lastBracketKey = bracketKey;
     this.selectionBox.clear();
     if (!selected && !this.hovered) return;
     const color = selected ? 0xf2a235 : 0xc4b496;
@@ -171,7 +185,7 @@ export class CharacterRenderer {
     this.container.setScale(agent.ageScale);
     this.container.setDepth(pxY);
 
-    const targetAnim = getAnimKey(agent.id, agent.posture, agent.facing);
+    const targetAnim = getAnimKey(this.spriteKeyId, agent.posture, agent.facing);
     if (this.currentAnimKey !== targetAnim) {
       this.currentAnimKey = targetAnim;
       this.bodySprite.play(targetAnim);
@@ -251,11 +265,18 @@ export class CharacterRenderer {
     if (agent.carrying && agent.posture !== 'sleep') {
       const itemMap: Record<string, string> = {
         stone: 'item_stone',
+        flint: 'item_flint',
         stone_tool: 'item_tool',
         branch: 'item_branch',
+        leaves: 'item_leaves',
+        mud: 'item_mud',
+        reeds: 'item_reeds',
+        bone: 'item_bone',
         berry: 'item_berry',
+        fruit: 'item_fruit',
         root: 'item_root',
         nut: 'item_nut',
+        mushroom: 'item_mushroom',
         meat: 'item_meat',
         body: 'item_body',
       };

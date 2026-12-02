@@ -119,11 +119,29 @@ export class CameraController {
     this.camera.pan(CAVE_CENTER_PX.x + 80, CAVE_CENTER_PX.y, 320, 'Sine.easeOut', true);
   }
 
+  panToWorld(wx: number, wy: number): void {
+    this.setFollowAgent(null);
+    this.camera.centerOn(
+      Math.max(0, Math.min(WORLD_WIDTH_PX, wx)),
+      Math.max(0, Math.min(WORLD_HEIGHT_PX, wy)),
+    );
+  }
+
+  getViewportRect(): { x: number; y: number; width: number; height: number } {
+    const wv = this.camera.worldView;
+    return {
+      x: wv.x,
+      y: wv.y,
+      width: wv.width,
+      height: wv.height,
+    };
+  }
+
   resetCamera(): void {
     this.setFollowAgent(null);
     this.zoomIndex = 2; // 1.75x showcases the sculpted 48x64 humans, fruit grove, river, banyan, & cave campfire
     this.camera.setZoom(ZOOM_LEVELS[this.zoomIndex]);
-    this.camera.centerOn(355, 315);
+    this.camera.centerOn(420, 340);
   }
 
   getZoom(): number {

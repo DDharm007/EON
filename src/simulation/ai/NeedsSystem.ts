@@ -1,5 +1,6 @@
 import { FACIAL_EXPRESSIONS, ProtoKey } from '../communication/PrimalLanguage';
-import { AgentState, FacialExpression, WorldObject } from '../types';
+import { AgentState, FacialExpression, WeatherKind, WorldObject } from '../types';
+import { WorldMap } from '../world/WorldMap';
 
 function clamp(v: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, v));
@@ -12,24 +13,74 @@ export function updateAgentNeeds(
   dt: number,
   isNight: boolean,
   predatorNear: boolean,
+  weather: WeatherKind = 'clear',
+  map?: WorldMap,
 ): void {
   const n = agent.needs;
 
+  const isResting = (agent.activity === 'sleep' || agent.activity === 'rest_ground') && agent.phase === 'acting';
   const activityLoad =
-    agent.phase === 'moving' ? 1.2 : agent.posture === 'sleep' ? 0.45 : 0.88;
-  n.hunger = clamp(n.hunger + 0.48 * activityLoad * dt);
+    agent.phase === 'moving' ? (agent.posture === 'run' ? 1.45 : 1.18) : isResting ? 0.45 : 0.85;
 
-  if (agent.activity === 'sleep' && agent.phase === 'acting') {
-    n.energy = clamp(n.energy + 6.8 * dt);
+  n.hunger = clamp(n.hunger + 0.30 * activityLoad * dt);
+  const rainThirstFactor = weather === 'rain' || weather === 'storm' ? 0.85 : 1.0;
+  n.thirst = clamp(n.thirst + 0.25 * activityLoad * rainThirstFactor * dt);
+
+  let underTreeCanopy = false;
+  let nearBuiltShelter = false;
+  let nearFireWarmth = false;
+  let scorchedByFire = false;
+  let shelterRecovery = 6.8;
+  for (const obj of objects) {
+    if (!obj.active) continue;
+    const d = Math.hypot(obj.x - agent.x, obj.y - agent.y);
+    if (obj.kind === 'campfire' && (obj.fuel ?? 0) > 0) {
+      if (d < 85) nearFireWarmth = true;
+      if (d < 10) scorchedByFire = true;
+    } else if ((obj.kind === 'leaf_shelter' || obj.kind === 'cave_shelter') && d < 36) {
+      nearBuiltShelter = true;
+    } else if (
+      (obj.kind === 'banyan_tree' || obj.kind === 'tree' || obj.kind === 'fruit_tree') &&
+      d < 52
+    ) {
+      underTreeCanopy = true;
+    }
+    if (obj.id === agent.targetObjectId && obj.physical.restRecovery > 0) {
+      shelterRecovery = obj.physical.restRecovery;
+    }
+  }
+
+  let onHighGround = false;
+  if (map && !agent.inCave) {
+    const t = map.worldToTile(agent.x, agent.y);
+    const biome = map.getBiome(t.x, t.y);
+    const tile = map.getTile(t.x, t.y);
+    onHighGround =
+      map.getElevation(t.x, t.y) >= 0.55 ||
+      biome === 'rocky_hills' ||
+      tile === 'ROCKY_GROUND';
+  }
+
+  const shelteredFromRain = agent.inCave || nearFireWarmth || nearBuiltShelter || underTreeCanopy;
+  const weatherEnergyDrain =
+    shelteredFromRain ? 0 : weather === 'storm' ? 0.28 : weather === 'rain' ? 0.14 : 0;
+
+  if (isResting) {
+    const onShelter = agent.activity === 'sleep' && agent.targetObjectId !== null;
+    const recovery = onShelter ? shelterRecovery : 4.2;
+    n.energy = clamp(n.energy + recovery * dt);
   } else if (agent.posture === 'run') {
-    n.energy = clamp(n.energy - 1.05 * dt);
+    n.energy = clamp(n.energy - (1.0 + weatherEnergyDrain) * dt);
   } else {
-    n.energy = clamp(n.energy - 0.36 * dt);
+    n.energy = clamp(n.energy - (0.34 + weatherEnergyDrain + (agent.sicknessTimer > 0 ? 0.35 : 0)) * dt);
   }
 
   if (
     (agent.activity === 'inspect_object' ||
       agent.activity === 'inspect_stone' ||
+      agent.activity === 'touch_examine' ||
+      agent.activity === 'experiment' ||
+      agent.activity === 'observe_peer' ||
       agent.activity === 'craft_tool' ||
       agent.activity === 'explore') &&
     agent.phase === 'acting'
@@ -46,32 +97,55 @@ export function updateAgentNeeds(
       nearbyPeers++;
     }
   }
+
   if (
     (agent.activity === 'socialize' ||
+      agent.activity === 'vocalize' ||
+      agent.activity === 'give_item' ||
       agent.activity === 'share_food' ||
       agent.activity === 'reproduce') &&
     agent.phase === 'acting'
   ) {
-    n.social = clamp(n.social + 6.5 * dt);
+    n.social = clamp(n.social + 6.2 * dt);
   } else if (nearbyPeers > 0) {
     n.social = clamp(n.social - 0.14 * dt);
   } else {
     n.social = clamp(n.social - 0.45 * dt);
   }
 
-  // Safety relies on rocky cave shelter, group proximity, and having a chipped stone tool (no controlled fire yet!)
+  // Physical environmental safety effects: shelter enclosure, fire warmth/light, peer company, weather, predators
   const inShelter = agent.inCave;
   let safetyDelta = 0;
   if (inShelter) safetyDelta += 2.2;
+  if (nearBuiltShelter && !inShelter) safetyDelta += 1.4;
+  if (onHighGround && !inShelter) safetyDelta += 0.7;
+  if (nearFireWarmth) safetyDelta += 2.4;
+  if (underTreeCanopy && !inShelter) safetyDelta += 0.35;
   if (nearbyPeers > 0) safetyDelta += 0.9;
-  if (agent.hasTool) safetyDelta += 0.5;
-  if (predatorNear && !inShelter) safetyDelta -= 7.5;
-  if (!inShelter && nearbyPeers === 0) safetyDelta -= 0.95 * agent.personality.cautionWeight;
-  if (!inShelter && isNight) safetyDelta -= 1.3 * agent.personality.cautionWeight;
-  if (agent.reactionTimer > 0) safetyDelta -= 1.5;
+  if (agent.hasTool) safetyDelta += 0.4;
+  if (predatorNear && !inShelter) safetyDelta -= onHighGround ? 4.8 : 7.5;
+  if (scorchedByFire) {
+    safetyDelta -= 6.0;
+    if (agent.damageCooldown <= 0) {
+      agent.health = Math.max(0, agent.health - 6);
+      agent.damageCooldown = 1.5;
+    }
+  }
+  if (!inShelter && !nearFireWarmth && nearbyPeers === 0) {
+    safetyDelta -= 0.9 * agent.personality.cautionWeight;
+  }
+  if (!inShelter && !nearFireWarmth && isNight) {
+    safetyDelta -= 1.25 * agent.personality.cautionWeight;
+  }
+  if (!shelteredFromRain && weather === 'storm') {
+    safetyDelta -= 1.45 * agent.personality.cautionWeight;
+  } else if (!shelteredFromRain && weather === 'rain') {
+    safetyDelta -= 0.45 * agent.personality.cautionWeight;
+  }
+  if (agent.reactionTimer > 0) safetyDelta -= 1.2;
+  if (agent.sicknessTimer > 0) safetyDelta -= 1.1;
 
   n.safety = clamp(n.safety + safetyDelta * dt);
-  void objects;
 }
 
 export function mapProtoToLegacyExpression(key: ProtoKey): FacialExpression {
@@ -121,18 +195,20 @@ export function deriveExpressionKey(agent: AgentState): ProtoKey {
 
   const n = agent.needs;
 
-  if (agent.activity === 'flee_predator') return 'F';
-  if (agent.activity === 'deter_predator') return 'P';
+  if (agent.activity === 'flee_predator' || agent.activity === 'retreat') return 'F';
+  if (agent.activity === 'deter_predator' || agent.activity === 'confront') return 'P';
+  if (agent.sicknessTimer > 0) return 'U';
   if (n.safety < 20) return 'F';
   if (n.energy < 10) return 'X';
-  if (n.hunger > 85) return 'D';
+  if (n.hunger > 85 || n.thirst > 85) return 'D';
   if (n.safety < 38) return agent.personality.cautionWeight > 1.1 ? 'N' : 'A';
   if (n.energy < 25) return 'T';
-  if (n.hunger > 65) return 'H';
+  if (n.hunger > 65 || n.thirst > 68) return 'H';
   if (n.social < 20) return 'L';
 
   switch (agent.activity) {
     case 'sleep':
+    case 'rest_ground':
       return 'Q';
     case 'mourn_abandon':
     case 'offer_scavengers':
@@ -142,17 +218,24 @@ export function deriveExpressionKey(agent: AgentState): ProtoKey {
     case 'reproduce':
       return 'B';
     case 'eat_food':
+    case 'consume':
       return 'E';
     case 'share_food':
+    case 'give_item':
       return 'B';
     case 'socialize':
+    case 'vocalize':
       return n.social > 60 && n.curiosity > 50 ? 'J' : 'W';
     case 'observe_peer':
       return 'O';
     case 'inspect_stone':
     case 'inspect_object':
+    case 'touch_examine':
       return agent.personality.experimentWeight > 1.2 ? 'K' : 'C';
     case 'craft_tool':
+    case 'experiment':
+    case 'kindle_fire':
+    case 'build_shelter':
     case 'hunt_prey':
       return 'K';
     case 'harvest_berries':

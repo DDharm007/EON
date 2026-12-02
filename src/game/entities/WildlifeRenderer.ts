@@ -4,8 +4,11 @@ import { WildlifeKind, WildlifeState } from '../../simulation/types';
 const KIND_TO_TEX: Record<WildlifeKind, string> = {
   prey_boar: 'wild_boar',
   prey_deer: 'wild_deer',
+  prey_rabbit: 'wild_rabbit',
+  prey_tapir: 'wild_tapir',
   predator_cat: 'wild_cat',
   predator_hyena: 'wild_hyena',
+  predator_wolf: 'wild_wolf',
 };
 
 export class WildlifeRenderer {

@@ -19,9 +19,25 @@ const DIRS: ReadonlyArray<{ dx: number; dy: number; cost: number }> = [
 
 export class Pathfinder {
   private readonly map: WorldMap;
+  private readonly totalCells: number;
+  private readonly gScore: Float32Array;
+  private readonly fScore: Float32Array;
+  private readonly cameFrom: Int32Array;
+  private readonly closedGen: Uint32Array;
+  private readonly seenGen: Uint32Array;
+  private readonly openGen: Uint32Array;
+  private readonly heap: number[] = [];
+  private searchGen = 0;
 
   constructor(map: WorldMap) {
     this.map = map;
+    this.totalCells = map.width * map.height;
+    this.gScore = new Float32Array(this.totalCells);
+    this.fScore = new Float32Array(this.totalCells);
+    this.cameFrom = new Int32Array(this.totalCells);
+    this.closedGen = new Uint32Array(this.totalCells);
+    this.seenGen = new Uint32Array(this.totalCells);
+    this.openGen = new Uint32Array(this.totalCells);
   }
 
   findPath(startWorld: WorldPoint, goalWorld: WorldPoint): WorldPoint[] {
@@ -45,24 +61,35 @@ export class Pathfinder {
       return [this.map.tileToWorldCenter(goal.x, goal.y)];
     }
 
+    if (++this.searchGen >= 0xfffffffe) {
+      this.closedGen.fill(0);
+      this.seenGen.fill(0);
+      this.openGen.fill(0);
+      this.searchGen = 1;
+    }
+    const gen = this.searchGen;
+
     const w = this.map.width;
-    const h = this.map.height;
-    const total = w * h;
-    const gScore = new Float32Array(total).fill(Infinity);
-    const fScore = new Float32Array(total).fill(Infinity);
-    const cameFrom = new Int32Array(total).fill(-1);
-    const closed = new Uint8Array(total);
-    const inOpen = new Uint8Array(total);
-    const heap: number[] = [];
+    const total = this.totalCells;
+    const gScore = this.gScore;
+    const fScore = this.fScore;
+    const cameFrom = this.cameFrom;
+    const closedGen = this.closedGen;
+    const seenGen = this.seenGen;
+    const openGen = this.openGen;
+    const heap = this.heap;
+    heap.length = 0;
 
     const idx = (x: number, y: number) => y * w + x;
     const startIdx = idx(start.x, start.y);
     const goalIdx = idx(goal.x, goal.y);
 
+    seenGen[startIdx] = gen;
+    cameFrom[startIdx] = -1;
     gScore[startIdx] = 0;
     fScore[startIdx] = this.octile(start.x, start.y, goal.x, goal.y);
     heap.push(startIdx);
-    inOpen[startIdx] = 1;
+    openGen[startIdx] = gen;
 
     const pushHeap = (node: number) => {
       heap.push(node);
@@ -105,7 +132,7 @@ export class Pathfinder {
 
     while (heap.length > 0 && iterations++ < maxIterations) {
       const current = popHeap();
-      inOpen[current] = 0;
+      openGen[current] = 0;
 
       if (current === goalIdx) {
         const rawTiles = this.reconstruct(cameFrom, current, w);
@@ -113,7 +140,7 @@ export class Pathfinder {
         return smoothed.map((t) => this.map.tileToWorldCenter(t.x, t.y));
       }
 
-      closed[current] = 1;
+      closedGen[current] = gen;
       const cx = current % w;
       const cy = Math.floor(current / w);
 
@@ -130,16 +157,19 @@ export class Pathfinder {
         }
 
         const nIdx = idx(nx, ny);
-        if (closed[nIdx]) continue;
+        if (closedGen[nIdx] === gen) continue;
 
-        const tentativeG = gScore[current] + dir.cost;
-        if (tentativeG < gScore[nIdx]) {
+        const stepCost = dir.cost * this.map.getTraversalCost(nx, ny);
+        const tentativeG = gScore[current] + stepCost;
+        const prevG = seenGen[nIdx] === gen ? gScore[nIdx] : Infinity;
+        if (tentativeG < prevG) {
+          seenGen[nIdx] = gen;
           cameFrom[nIdx] = current;
           gScore[nIdx] = tentativeG;
           fScore[nIdx] = tentativeG + this.octile(nx, ny, goal.x, goal.y);
-          if (!inOpen[nIdx]) {
+          if (openGen[nIdx] !== gen) {
             pushHeap(nIdx);
-            inOpen[nIdx] = 1;
+            openGen[nIdx] = gen;
           }
         }
       }

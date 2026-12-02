@@ -7,6 +7,7 @@ import {
 } from '../../simulation/world/WorldMap';
 import { createPixelCanvas, ellipsePx, linePx, PALETTE, px, rect, seededNoise } from './palette';
 import { drawPrimalCaveRune } from './CharacterSpriteGenerator';
+import { generateExpandedEnvironmentTextures } from './ExpandedEnvironmentArt';
 
 function registerCanvasTexture(
   scene: Phaser.Scene,
@@ -43,6 +44,7 @@ export function generateEnvironmentTextures(scene: Phaser.Scene, map: WorldMap):
   generateRiverEffects(scene);
   generateWorldPropTextures(scene);
   generateCarriedItemTextures(scene);
+  generateExpandedEnvironmentTextures(scene);
 }
 
 /**
@@ -88,6 +90,20 @@ function generateMasterTerrainTexture(scene: Phaser.Scene, map: WorldMap): void 
 
       if (tile === 'GRASS') {
         paintGrassPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'DENSE_FOREST') {
+        paintDenseForestPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'GRASSLAND') {
+        paintGrasslandPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'BUSHLAND') {
+        paintBushlandPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'ROCKY_GROUND') {
+        paintRockyGroundPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'ROCKY_HILL') {
+        paintRockyHillPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'MUD_BANK') {
+        paintMudBankPatch(ctx, wx, wy, tx, ty);
+      } else if (tile === 'SHALLOW_WATER') {
+        paintShallowWaterPatch(ctx, wx, wy, tx, ty);
       } else if (tile === 'DIRT_PATH') {
         paintDirtPatch(ctx, wx, wy, tx, ty);
       } else if (tile === 'SHORE') {
@@ -106,7 +122,7 @@ function generateMasterTerrainTexture(scene: Phaser.Scene, map: WorldMap): void 
     }
   }
 
-  // 3. Organic grass/dirt edge tufts and stepped muddy riverbanks
+  // 3. Autotiled biome transitions, organic grass/dirt edge tufts, and stepped muddy riverbanks
   for (let ty = 1; ty < map.height - 1; ty++) {
     for (let tx = 1; tx < map.width - 1; tx++) {
       const tile = map.getTile(tx, ty);
@@ -117,41 +133,55 @@ function generateMasterTerrainTexture(scene: Phaser.Scene, map: WorldMap): void 
       if (tile === 'WATER') {
         const northTile = map.getTile(tx, ty - 1);
         const westTile = map.getTile(tx - 1, ty);
-        if (northTile !== 'WATER' && northTile !== 'HORIZON') {
-          // Overhanging grass/dirt rim + 6px vertical mud bank wall + water shadow + foam
+        if (northTile !== 'WATER' && northTile !== 'SHALLOW_WATER' && northTile !== 'HORIZON') {
           px(ctx, wx, wy - 2, PALETTE.grassMid, 16, 2);
           px(ctx, wx, wy, PALETTE.ink, 16, 1);
           px(ctx, wx, wy + 1, PALETTE.dirtDark, 16, 4);
           px(ctx, wx, wy + 5, PALETTE.dirtDeep, 16, 2);
           px(ctx, wx, wy + 7, PALETTE.bankEdge, 16, 2);
           px(ctx, wx, wy + 9, PALETTE.waterFoam, 10, 1);
-          // Bank pebbles & root specks
           for (let i = 0; i < 4; i++) {
             const pxOff = Math.floor(seededNoise(tx + i, ty, 33) * 13);
             px(ctx, wx + pxOff, wy + 2 + (i % 3), PALETTE.dirtLight, 2, 1);
           }
         }
-        if (westTile !== 'WATER' && westTile !== 'HORIZON') {
+        if (westTile !== 'WATER' && westTile !== 'SHALLOW_WATER' && westTile !== 'HORIZON') {
           px(ctx, wx, wy, PALETTE.ink, 1, 16);
           px(ctx, wx + 1, wy, PALETTE.dirtDeep, 3, 16);
           px(ctx, wx + 4, wy, PALETTE.waterFoam, 1, 11);
         }
       }
 
-      // Soft feathered grass overhang onto dirt path
-      if (tile === 'DIRT_PATH') {
-        if (map.getTile(tx, ty - 1) === 'GRASS') {
+      // Soft feathered grass overhang onto dirt path / mud / rocky ground
+      if (tile === 'DIRT_PATH' || tile === 'MUD_BANK' || tile === 'ROCKY_GROUND') {
+        const nT = map.getTile(tx, ty - 1);
+        const sT = map.getTile(tx, ty + 1);
+        const isVegNorth = nT === 'GRASS' || nT === 'DENSE_FOREST' || nT === 'GRASSLAND';
+        const isVegSouth = sT === 'GRASS' || sT === 'DENSE_FOREST' || sT === 'GRASSLAND';
+        if (isVegNorth) {
           for (let i = 0; i < 16; i += 2) {
             if (seededNoise(tx * 16 + i, ty, 91) > 0.35) {
-              px(ctx, wx + i, wy, PALETTE.grassMid, 2, 2);
+              px(ctx, wx + i, wy, nT === 'GRASSLAND' ? PALETTE.grasslandMid : PALETTE.grassMid, 2, 2);
               px(ctx, wx + i, wy + 2, PALETTE.grassDark, 1, 1);
             }
           }
         }
-        if (map.getTile(tx, ty + 1) === 'GRASS') {
+        if (isVegSouth) {
           for (let i = 0; i < 16; i += 3) {
             if (seededNoise(tx * 16 + i, ty, 92) > 0.3) {
-              px(ctx, wx + i, wy + 14, PALETTE.grassMid, 2, 2);
+              px(ctx, wx + i, wy + 14, sT === 'GRASSLAND' ? PALETTE.grasslandMid : PALETTE.grassMid, 2, 2);
+            }
+          }
+        }
+      }
+
+      // Feathered dithering between grassland/bushland/dense forest borders
+      if (tile === 'GRASSLAND' || tile === 'BUSHLAND') {
+        const wT = map.getTile(tx - 1, ty);
+        if (wT === 'GRASS' || wT === 'DENSE_FOREST') {
+          for (let py = 0; py < 16; py += 2) {
+            if (seededNoise(tx, ty * 16 + py, 95) > 0.4) {
+              px(ctx, wx, wy + py, PALETTE.forestMid, 2, 2);
             }
           }
         }
@@ -171,6 +201,182 @@ function generateMasterTerrainTexture(scene: Phaser.Scene, map: WorldMap): void 
   }
 
   registerCanvasTexture(scene, 'world_terrain_bg', canvas);
+}
+
+function paintDenseForestPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.forestDark);
+  for (let py = 0; py < 16; py += 2) {
+    for (let pxIdx = 0; pxIdx < 16; pxIdx += 2) {
+      const n = seededNoise(wx + pxIdx, wy + py, 118);
+      if (n > 0.72) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.forestMid, 2, 2);
+      } else if (n < 0.28) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.forestDeep, 2, 2);
+      }
+    }
+  }
+  // Fallen autumn/forest leaves & fern sprouts
+  if (seededNoise(tx, ty, 121) > 0.45) {
+    const lx = wx + 2 + Math.floor(seededNoise(tx, ty, 122) * 10);
+    const ly = wy + 3 + Math.floor(seededNoise(tx, ty, 123) * 9);
+    px(ctx, lx, ly, PALETTE.sandDark, 2, 1);
+    px(ctx, lx + 2, ly + 1, PALETTE.earthMid, 1, 1);
+  }
+}
+
+function paintGrasslandPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.grasslandMid);
+  for (let py = 0; py < 16; py += 2) {
+    for (let pxIdx = 0; pxIdx < 16; pxIdx += 2) {
+      const n = seededNoise(wx + pxIdx, wy + py, 125);
+      if (n > 0.7) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.grasslandLight, 2, 2);
+      } else if (n < 0.25) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.grasslandDark, 2, 2);
+      }
+    }
+  }
+  const blades = 2 + Math.floor(seededNoise(tx, ty, 128) * 2);
+  for (let i = 0; i < blades; i++) {
+    const gx = wx + 2 + Math.floor(seededNoise(tx + i * 3, ty, 129) * 11);
+    const gy = wy + 3 + Math.floor(seededNoise(tx, ty + i * 7, 130) * 10);
+    px(ctx, gx, gy, PALETTE.grasslandDark, 1, 2);
+    px(ctx, gx + 1, gy - 1, PALETTE.grasslandLight, 1, 2);
+  }
+}
+
+function paintBushlandPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.bushlandMid);
+  for (let py = 0; py < 16; py += 2) {
+    for (let pxIdx = 0; pxIdx < 16; pxIdx += 2) {
+      const n = seededNoise(wx + pxIdx, wy + py, 133);
+      if (n > 0.72) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.bushlandLight, 2, 2);
+      } else if (n < 0.28) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.bushlandDark, 2, 2);
+      }
+    }
+  }
+  if (seededNoise(tx, ty, 136) > 0.52) {
+    const sx = wx + 3 + Math.floor(seededNoise(tx, ty, 137) * 9);
+    const sy = wy + 4 + Math.floor(seededNoise(tx, ty, 138) * 8);
+    px(ctx, sx, sy, PALETTE.oliveMuted, 3, 2);
+    px(ctx, sx + 1, sy, PALETTE.grasslandLight, 1, 1);
+  }
+}
+
+function paintRockyGroundPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.rockyMid);
+  for (let py = 0; py < 16; py += 2) {
+    for (let pxIdx = 0; pxIdx < 16; pxIdx += 2) {
+      const n = seededNoise(wx + pxIdx, wy + py, 141);
+      if (n > 0.74) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.rockyLight, 2, 2);
+      } else if (n < 0.28) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.rockyDark, 2, 2);
+      }
+    }
+  }
+  if (seededNoise(tx, ty, 144) > 0.35) {
+    const pxOff = 2 + Math.floor(seededNoise(tx, ty, 145) * 10);
+    const pyOff = 3 + Math.floor(seededNoise(tx, ty, 146) * 9);
+    px(ctx, wx + pxOff, wy + pyOff, PALETTE.ink, 3, 2);
+    px(ctx, wx + pxOff, wy + pyOff, PALETTE.cliffHighlight, 2, 1);
+  }
+}
+
+function paintRockyHillPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.cliffMid);
+  rect(ctx, wx, wy, 16, 4, PALETTE.cliffLight);
+  px(ctx, wx + 1, wy, PALETTE.cliffHighlight, 13, 1);
+  px(ctx, wx, wy + 4, PALETTE.ink, 16, 1);
+  rect(ctx, wx, wy + 5, 16, 7, PALETTE.cliffDark);
+  px(ctx, wx, wy + 12, PALETTE.cliffDeep, 16, 3);
+  px(ctx, wx, wy + 15, PALETTE.ink, 16, 1);
+  if (seededNoise(tx, ty, 148) > 0.5) {
+    px(ctx, wx + 4, wy + 6, PALETTE.rockyLight, 4, 2);
+  }
+}
+
+function paintMudBankPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.mudDark);
+  for (let py = 0; py < 16; py += 2) {
+    for (let pxIdx = 0; pxIdx < 16; pxIdx += 2) {
+      const n = seededNoise(wx + pxIdx, wy + py, 151);
+      if (n > 0.68) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.mudMid, 2, 2);
+      } else if (n < 0.28) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.mudDeep, 2, 2);
+      }
+    }
+  }
+  if (seededNoise(tx, ty, 155) > 0.55) {
+    px(ctx, wx + 4, wy + 6, PALETTE.cliffMid, 3, 2);
+    px(ctx, wx + 4, wy + 6, PALETTE.cliffHighlight, 2, 1);
+  }
+}
+
+function paintShallowWaterPatch(
+  ctx: CanvasRenderingContext2D,
+  wx: number,
+  wy: number,
+  tx: number,
+  ty: number,
+): void {
+  rect(ctx, wx, wy, 16, 16, PALETTE.shallowWater);
+  for (let py = 0; py < 16; py += 2) {
+    for (let pxIdx = 0; pxIdx < 16; pxIdx += 2) {
+      const n = seededNoise(wx + pxIdx, wy + py, 161);
+      if (n > 0.72) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.shallowLight, 2, 2);
+      } else if (n < 0.25) {
+        px(ctx, wx + pxIdx, wy + py, PALETTE.waterMid, 2, 2);
+      }
+    }
+  }
+  // Submerged stepping pebbles at crossings
+  if (seededNoise(tx, ty, 164) > 0.42) {
+    const sx = wx + 3 + Math.floor(seededNoise(tx, ty, 165) * 8);
+    const sy = wy + 4 + Math.floor(seededNoise(tx, ty, 166) * 7);
+    px(ctx, sx, sy, PALETTE.cliffMid, 4, 3);
+    px(ctx, sx, sy, PALETTE.waterFoam, 2, 1);
+  }
 }
 
 function paintGrassPatch(
@@ -904,6 +1110,26 @@ function generateWorldPropTextures(scene: Phaser.Scene): void {
     px(ctx, 9, 7, PALETTE.berryMid, 5, 3);
     px(ctx, 14, 8, PALETTE.boneLight, 3, 2);
     registerCanvasTexture(scene, 'obj_meat_carcass', canvas);
+  }
+
+  // Toxic Wild Shrub (26x22, 2 frames: spotted tempting berries / plucked)
+  {
+    const { canvas, ctx } = createPixelCanvas(52, 22);
+    for (let f = 0; f < 2; f++) {
+      const ox = f * 26;
+      ellipsePx(ctx, ox + 13, 17, 9, 4, 'rgba(20, 16, 12, 0.4)');
+      ellipsePx(ctx, ox + 13, 12, 9, 7, PALETTE.ink);
+      ellipsePx(ctx, ox + 13, 12, 8, 6, PALETTE.forestDark);
+      ellipsePx(ctx, ox + 12, 10, 6, 4, PALETTE.forestMid);
+      if (f === 0) {
+        px(ctx, ox + 8, 9, '#6e325e', 3, 3);
+        px(ctx, ox + 9, 9, '#b967a6', 1, 1);
+        px(ctx, ox + 15, 11, '#6e325e', 3, 3);
+        px(ctx, ox + 16, 11, '#b967a6', 1, 1);
+        px(ctx, ox + 12, 7, '#6e325e', 2, 2);
+      }
+    }
+    registerCanvasTexture(scene, 'obj_toxic_plant', canvas, 26, 22);
   }
 
   generateWildlifeSheets(scene);

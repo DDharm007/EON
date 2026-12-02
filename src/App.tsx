@@ -1,32 +1,45 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createEonGame } from './game/createGame';
+import { ViewportRect } from './game/scenes/WorldScene';
+import { buildThreeTierDiscoveryReport } from './simulation/ai/DiscoveryAnalyzer';
 import { SimulationEngine } from './simulation/core/SimulationEngine';
 import { SimulationSnapshot, SimulationSpeed } from './simulation/types';
 import { BottomControls } from './ui/BottomControls';
 import { CharacterInspectorPanel } from './ui/CharacterInspectorPanel';
 import { CharacterListPanel } from './ui/CharacterListPanel';
 import { EventLogPanel } from './ui/EventLogPanel';
+import { MinimapPanel } from './ui/MinimapPanel';
 import { PrimalAtlasModal } from './ui/PrimalAtlasModal';
 import { TopBar } from './ui/TopBar';
+import { WorldDiscoveryModal } from './ui/WorldDiscoveryModal';
 
 export const App: React.FC = () => {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<SimulationEngine | null>(null);
   if (!engineRef.current) {
-    engineRef.current = new SimulationEngine();
+    engineRef.current = new SimulationEngine({ useServerProxy: true });
   }
 
   const cameraControlsRef = useRef<{
     focusCave: () => void;
     resetCamera: () => void;
     followAgent: (agentId: string | null) => void;
+    panToWorld: (wx: number, wy: number) => void;
+  } | null>(null);
+
+  const audioControlsRef = useRef<{
+    toggleMute: () => boolean;
+    isMuted: () => boolean;
   } | null>(null);
 
   const [snapshot, setSnapshot] = useState<SimulationSnapshot>(() =>
     engineRef.current!.getSnapshot(),
   );
+  const [viewport, setViewport] = useState<ViewportRect>({ x: 0, y: 0, width: 640, height: 420 });
   const [followAgentId, setFollowAgentId] = useState<string | null>(null);
+  const [audioMuted, setAudioMuted] = useState(true);
   const [atlasOpen, setAtlasOpen] = useState(false);
+  const [discoveriesOpen, setDiscoveriesOpen] = useState(false);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -35,16 +48,25 @@ export const App: React.FC = () => {
 
     const game = createEonGame(host, {
       engine,
-      onSnapshot: (snap) => setSnapshot(snap),
+      onSnapshot: (snap, vp) => {
+        setSnapshot(snap);
+        if (vp) setViewport(vp);
+      },
       onFollowChange: (id) => setFollowAgentId(id),
       registerCameraControls: (controls) => {
         cameraControlsRef.current = controls;
+      },
+      registerAudioControls: (controls) => {
+        audioControlsRef.current = controls;
+        setAudioMuted(controls.isMuted());
       },
     });
 
     return () => {
       cameraControlsRef.current = null;
+      audioControlsRef.current = null;
       game.destroy(true);
+      engine.dispose();
     };
   }, []);
 
@@ -53,10 +75,36 @@ export const App: React.FC = () => {
     [snapshot.agents, snapshot.selectedAgentId],
   );
 
+  const discoverySummary = useMemo(
+    () =>
+      buildThreeTierDiscoveryReport(
+        snapshot.agents,
+        snapshot.objects,
+        snapshot.selectedAgentId,
+      ),
+    [snapshot.agents, snapshot.objects, snapshot.selectedAgentId],
+  );
+
+  const latestMajorEvent = useMemo(
+    () => snapshot.events.find((ev) => ev.importance === 'major') ?? snapshot.events[0] ?? null,
+    [snapshot.events],
+  );
+
   const handleSelectAgent = useCallback((agentId: string) => {
     const engine = engineRef.current;
     if (!engine) return;
     engine.selectAgent(agentId);
+    setSnapshot(engine.getSnapshot());
+  }, []);
+
+  const handleFocusAgent = useCallback((agentId: string) => {
+    const engine = engineRef.current;
+    if (!engine) return;
+    engine.selectAgent(agentId);
+    const ag = engine.getAgents().find((a) => a.id === agentId);
+    if (ag) {
+      cameraControlsRef.current?.panToWorld(ag.x, ag.y);
+    }
     setSnapshot(engine.getSnapshot());
   }, []);
 
@@ -71,6 +119,10 @@ export const App: React.FC = () => {
     },
     [followAgentId],
   );
+
+  const handleNavigateMinimap = useCallback((wx: number, wy: number) => {
+    cameraControlsRef.current?.panToWorld(wx, wy);
+  }, []);
 
   const handleTogglePlay = useCallback(() => {
     const engine = engineRef.current;
@@ -94,6 +146,13 @@ export const App: React.FC = () => {
     setSnapshot(engine.getSnapshot());
   }, []);
 
+  const handleToggleAudio = useCallback(() => {
+    if (audioControlsRef.current) {
+      const muted = audioControlsRef.current.toggleMute();
+      setAudioMuted(muted);
+    }
+  }, []);
+
   return (
     <div className="eon-shell">
       <div ref={hostRef} className="eon-canvas-host" />
@@ -102,25 +161,47 @@ export const App: React.FC = () => {
         clock={snapshot.clock}
         population={snapshot.population}
         milestones={snapshot.milestones}
+        weather={snapshot.weather}
+        totalDiscoveries={discoverySummary.totalUniqueDiscoveries}
+        latestMajorEvent={latestMajorEvent}
+        audioMuted={audioMuted}
+        onSelectActor={handleFocusAgent}
+        onToggleAudio={handleToggleAudio}
+        onOpenDiscoveries={() => setDiscoveriesOpen(true)}
+        onOpenAtlas={() => setAtlasOpen(true)}
         onFocusCave={() => cameraControlsRef.current?.focusCave()}
         onResetCamera={() => cameraControlsRef.current?.resetCamera()}
-        onOpenAtlas={() => setAtlasOpen(true)}
       />
 
       <CharacterListPanel
         agents={snapshot.agents}
         selectedAgentId={snapshot.selectedAgentId}
+        followAgentId={followAgentId}
         onSelect={handleSelectAgent}
         onFollow={handleFollowAgent}
+        onFocusAgent={handleFocusAgent}
+      />
+
+      <MinimapPanel
+        map={engineRef.current.map}
+        agents={snapshot.agents}
+        wildlife={snapshot.wildlife}
+        objects={snapshot.objects}
+        selectedAgentId={snapshot.selectedAgentId}
+        viewport={viewport}
+        onNavigate={handleNavigateMinimap}
       />
 
       <CharacterInspectorPanel
         agent={selectedAgent}
+        allAgents={snapshot.agents}
+        weather={snapshot.weather}
         isFollowing={selectedAgent !== null && followAgentId === selectedAgent.id}
         onToggleFollow={handleFollowAgent}
+        onFocusAgent={handleFocusAgent}
       />
 
-      <EventLogPanel events={snapshot.events} onSelectActor={handleSelectAgent} />
+      <EventLogPanel events={snapshot.events} onSelectActor={handleFocusAgent} />
 
       <BottomControls
         clock={snapshot.clock}
@@ -129,7 +210,20 @@ export const App: React.FC = () => {
         onReset={handleReset}
       />
 
-      <PrimalAtlasModal open={atlasOpen} onClose={() => setAtlasOpen(false)} />
+      <WorldDiscoveryModal
+        open={discoveriesOpen}
+        agents={snapshot.agents}
+        objects={snapshot.objects}
+        selectedAgentId={snapshot.selectedAgentId}
+        onClose={() => setDiscoveriesOpen(false)}
+      />
+
+      <PrimalAtlasModal
+        open={atlasOpen}
+        agents={snapshot.agents}
+        communicationLog={snapshot.communicationLog}
+        onClose={() => setAtlasOpen(false)}
+      />
     </div>
   );
 };
