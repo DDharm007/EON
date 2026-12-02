@@ -1,17 +1,19 @@
 {
   "enabled": true,
-  "name": "Typecheck and Test Simulation",
-  "description": "Verify TypeScript types, Vitest suite, and simulation decoupling after TypeScript/TSX changes",
+  "name": "Typecheck and Test EON",
+  "description": "Run TypeScript typechecking and Vitest simulation tests after code changes",
   "version": "1",
   "when": {
     "type": "fileEdited",
     "patterns": [
       "src/**/*.ts",
-      "src/**/*.tsx"
+      "frontend/src/**/*.ts",
+      "frontend/src/**/*.tsx",
+      "backend/**/*.ts"
     ]
   },
   "then": {
     "type": "askAgent",
-    "prompt": "Confirm src/simulation/ remains free of Phaser/React imports and run npm run typecheck && npm test."
+    "prompt": "Run npm run typecheck && npm test and report any regressions."
   }
 }

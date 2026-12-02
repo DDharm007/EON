@@ -4,15 +4,15 @@ inclusion: always
 
 # EON — Eternity of Agents (Product Steering)
 
-## Vision & Overview
+## Product Overview
 
-**EON — Eternity of Agents** (created for **KiroWeen 2026**) is an autonomous prehistoric civilization simulation built with a retro 16-bit pixel-art aesthetic. Six distinct human agents (`Arin`, `Kara`, `Tor`, `Mira`, `Rak`, and `Eren`) begin with zero shared knowledge and zero hardcoded crafting recipes, progressively forming survival habits, tool use, proto-language, and emergent social behavior through direct interaction with physical world rules.
+**EON — Eternity of Agents** (created for **KiroWeen 2026**) is an autonomous prehistoric civilization simulation combining a pure-TypeScript deterministic world engine, 100% procedural 16-bit pixel rendering in Phaser 3, interactive research observability, and a multi-model AI cognitive backend.
 
 - Live Simulation: `https://eon-private.vercel.app/`
 
-## Core Experience & Design Pillars
+## Core Pillars
 
-1. **Ignorance-First Emergence**: Agents rely on local sensory perception, spatial memory, physiological outcome deltas, observational peer learning, and emergent proto-words rather than scripted milestones.
-2. **100% Procedural Retro Pixel Art**: Zero external raster image assets inside the world renderer—every tile, rock wall, flickering campfire, dithered firelight halo, flora, tool, expression (`10` facial expressions), gesture (`9` hand gestures), and body posture (`12` postures) is generated procedurally in code.
-3. **Multi-Model AI Architecture**: Cognitive augmentation routes flexibly across **OpenRouter**, **GroqCloud**, and **Google Gemini** behind a resilient non-blocking adapter with strict schema validation and deterministic fallback.
-4. **Observable Research Instrumentation**: Real-time camera pan/zoom/follow controls, time scaling (`1x`, `2x`, `5x`, `10x`), agent inspector, minimap, atlas, and discovery modals allow researchers and viewers to observe emergent civilization dynamics clearly.
+1. **Ignorance-First Emergence**: Agents (`FOUNDING_PAIR`, `EXTRA_INDIVIDUAL_TEMPLATES`, and dynamic `OFFSPRING_TEMPLATES`) begin with zero pre-loaded spatial memory, zero object beliefs, zero peer trust, and zero discovered proto-words (`architecture.test.ts`). Survival behaviors, foraging, tool use, shelter building, fire use, social trust, and proto-language emerge purely from sensory perception, physiological feedback deltas, and peer observation.
+2. **100% Procedural 16-Bit Pixel Art**: `frontend/src/game/art/` generates terrain tiles, animated campfires, stepped dithered firelight halos, flora, wildlife, character bodies across postures/directions, facial expressions, and hand gestures procedurally in code.
+3. **Multi-Model AI Architecture**: `HybridAgentBrain` and `ResilientAIProvider` route agent reflection asynchronously through **OpenRouter**, **GroqCloud**, and **Google Gemini** via the server-side proxy (`/api/brain`), with strict JSON allow-list validation and automatic fallback to local `EmergentAgentBrain`.
+4. **One-to-One Agent Monitoring & Research Dossiers**: `MonitoringRegistry` and `AgentMonitor` maintain isolated per-agent monitors (`agentToMonitorMap`), feeding `PersistentEventStore` checkpoints and `ReportGenerator` Markdown/HTML/JSON experiment dossiers in `backend/`.

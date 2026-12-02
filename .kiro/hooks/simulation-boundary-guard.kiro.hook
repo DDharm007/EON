@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Simulation Boundary Guard",
+  "description": "Ensure src/simulation/ stays decoupled from Phaser/React and passes architectural tests",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/simulation/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Verify zero phaser/react imports inside src/simulation/ and run npx vitest run src/simulation/__tests__/architecture.test.ts."
+  }
+}
