@@ -183,6 +183,7 @@ export type ActivityType =
   | 'retreat'
   | 'confront'
   | 'vocalize'
+  | 'yell_call'
   | 'give_item'
   | 'drop_item';
 
@@ -399,6 +400,13 @@ export interface AgentSignal {
   simSeconds: number;
   decision: AgentDecision;
   translation: string;
+  kind?: 'speech' | 'yell';
+  originX?: number;
+  originY?: number;
+  distance?: number;
+  bearing?: string;
+  callerModel?: string;
+  machineCode?: string;
 }
 
 export interface SpatialMemoryEntry {

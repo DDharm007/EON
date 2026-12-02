@@ -124,9 +124,9 @@ export function readAIProviderConfigFromEnv(): AIProviderConfig {
   return {
     provider,
     upstreamProvider,
-    model: getVar('VITE_AI_MODEL') || (provider === 'server-proxy' ? 'gemini-2.5-flash-lite' : undefined),
+    model: getVar('VITE_AI_MODEL') || (provider === 'server-proxy' ? 'gemini-3.5-flash-lite' : undefined),
     endpoint: getVar('VITE_AI_ENDPOINT') || (provider === 'server-proxy' ? '/api/brain' : undefined),
-    timeoutMs: getVar('VITE_AI_TIMEOUT_MS') ? Number(getVar('VITE_AI_TIMEOUT_MS')) : 6000,
+    timeoutMs: getVar('VITE_AI_TIMEOUT_MS') ? Number(getVar('VITE_AI_TIMEOUT_MS')) : 9000,
     maxRetries: getVar('VITE_AI_MAX_RETRIES') ? Number(getVar('VITE_AI_MAX_RETRIES')) : 2,
     maxRequestsPerMinute: getVar('VITE_AI_RATE_LIMIT_RPM') ? Number(getVar('VITE_AI_RATE_LIMIT_RPM')) : 30,
   };
@@ -252,12 +252,12 @@ export class ResilientAIProvider {
       model: config.model,
       endpoint: config.endpoint ?? (config.provider === 'server-proxy' ? '/api/brain' : undefined),
       apiKey: config.apiKey,
-      timeoutMs: Math.max(200, config.timeoutMs ?? 6000),
+      timeoutMs: Math.max(200, config.timeoutMs ?? 9000),
       maxRetries: Math.max(0, config.maxRetries ?? 2),
       baseRetryDelayMs: Math.max(0, config.baseRetryDelayMs ?? 350),
       maxRequestsPerMinute: Math.max(1, config.maxRequestsPerMinute ?? 30),
       maxContextChars: Math.max(200, config.maxContextChars ?? 1200),
-      circuitBreakerThreshold: Math.max(1, config.circuitBreakerThreshold ?? 3),
+      circuitBreakerThreshold: Math.max(1, config.circuitBreakerThreshold ?? 6),
       circuitBreakerCooldownMs: Math.max(1000, config.circuitBreakerCooldownMs ?? 30_000),
     };
     this.transport = transport;
@@ -467,14 +467,17 @@ export class ResilientAIProvider {
     const latencyMs = Math.max(0, this.nowFn() - started);
     this.totalLatencyMs += latencyMs;
     this.failed += 1;
-    this.consecutiveFailures += 1;
     if (lastStatus === 429) {
+      // Rate-limit only cools down this specific model so other providers/models stay active
       this.modelCooldowns.set(modelCooldownKey, this.nowFn() + 20_000);
-    } else if (lastStatus && lastStatus >= 500) {
-      this.modelCooldowns.set(modelCooldownKey, this.nowFn() + 7_000);
-    }
-    if (this.consecutiveFailures >= this.config.circuitBreakerThreshold) {
-      this.circuitOpenUntil = this.nowFn() + this.config.circuitBreakerCooldownMs;
+    } else {
+      this.consecutiveFailures += 1;
+      if (lastStatus && lastStatus >= 500) {
+        this.modelCooldowns.set(modelCooldownKey, this.nowFn() + 7_000);
+      }
+      if (this.consecutiveFailures >= this.config.circuitBreakerThreshold) {
+        this.circuitOpenUntil = this.nowFn() + this.config.circuitBreakerCooldownMs;
+      }
     }
 
     return {
@@ -506,7 +509,7 @@ export class ResilientAIProvider {
         headers,
         body: JSON.stringify({
           provider: upstreamProvider,
-          model: model ?? 'gemini-2.5-flash-lite',
+          model: model ?? 'gemini-3.5-flash-lite',
           systemPrompt,
           prompt: contextPrompt,
         }),

@@ -5,7 +5,11 @@ import {
   learnFromOutcome,
   maybeLearnSharedWord,
 } from '../ai/AgentKnowledge';
-import { deliverAgentSignal, recordAgentMemory } from '../ai/AgentMemory';
+import {
+  broadcastAgentYell,
+  deliverAgentSignal,
+  recordAgentMemory,
+} from '../ai/AgentMemory';
 import { mapProtoToLegacyExpression } from '../ai/NeedsSystem';
 import {
   AgentDecision,
@@ -27,6 +31,7 @@ import {
   HandGesture,
   SimulationClockSnapshot,
   TribeMilestones,
+  WeatherKind,
   WorldObject,
 } from '../types';
 import { WildlifeSystem } from '../wildlife/WildlifeSystem';
@@ -47,6 +52,7 @@ export interface InteractionContext {
   eventBus: EventBus;
   clock: SimulationClockSnapshot;
   rng: SeededRandom;
+  weather?: WeatherKind;
   nextDynamicId?: () => number;
   onCommunication?: (record: Omit<CommunicationRecord, 'id'>) => void;
   onActionLifecycle?: (record: ActionLifecycleEvent) => void;
@@ -432,6 +438,51 @@ export class InteractionSystem {
           );
           targetPeer.reactionTimer = 2.6;
         }
+        break;
+      }
+
+      case 'yell_call': {
+        agent.posture = 'communicate';
+        agent.gesture = 'raise_hand';
+        agent.activityLabel = targetPeer
+          ? `Yelling to call ${targetPeer.name}`
+          : 'Yelling across the valley';
+        const isAlarmYell = agent.needs.safety < 35;
+        const intent = isAlarmYell
+          ? 'urgent-help'
+          : targetPeer
+            ? `call-${targetPeer.id}`
+            : 'call-gather';
+        const expKey: ProtoKey = isAlarmYell ? 'A' : 'W';
+        const callText = isAlarmYell
+          ? 'HAAA! DUN!'
+          : ctx.rng.pick(['HAAA-OOO!', 'TAA-WEN!', 'OOH-HAA!', 'KRR-JEN!']);
+        const heardBy = broadcastAgentYell(
+          agent,
+          ctx.agents,
+          ctx.clock.elapsedSimSeconds,
+          ctx.weather ?? 'clear',
+          intent,
+          callText,
+          expKey,
+        );
+        this.setRawVocalization(
+          agent,
+          callText,
+          expKey,
+          3.2,
+          ctx,
+          heardBy[0],
+          'yell-call',
+        );
+        ctx.eventBus.emit(
+          ctx.clock,
+          'social',
+          `${agent.name} yelled to call ${targetPeer ? targetPeer.name : 'anyone nearby'} (${heardBy.length} heard).`,
+          agent.id,
+          agent.name,
+          targetPeer?.id,
+        );
         break;
       }
 
@@ -867,6 +918,25 @@ export class InteractionSystem {
         } else {
           actionOutcome = 'vocalized';
         }
+        break;
+      }
+
+      case 'yell_call': {
+        const heardRecently = ctx.agents.filter(
+          (other) =>
+            other.id !== agent.id &&
+            other.inboxSignals.some(
+              (s) =>
+                s.kind === 'yell' &&
+                s.fromId === agent.id &&
+                ctx.clock.elapsedSimSeconds - s.simSeconds < 8,
+            ),
+        );
+        agent.needs.social = Math.min(100, agent.needs.social + (heardRecently.length > 0 ? 16 : 8));
+        agent.recentTargets.unshift('self:yell');
+        if (agent.recentTargets.length > 5) agent.recentTargets.length = 5;
+        actionOutcome = heardRecently.length > 0 ? 'yell_heard' : 'yell_unheard';
+        actionDescription = `${agent.name} called out across the valley (${heardRecently.length} heard).`;
         break;
       }
 

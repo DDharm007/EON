@@ -80,15 +80,25 @@ export function applyConsumptionPhysics(
       if (targetObj.kind === 'meat_carcass' && targetObj.quantity <= 0) {
         targetObj.active = false;
       }
-      agent.needs.hunger = Math.max(0, agent.needs.hunger - p.nutrition);
+      const needsToolEfficiency =
+        targetObj.kind === 'wild_nuts' ||
+        targetObj.kind === 'tuber_patch' ||
+        targetObj.kind === 'meat_carcass';
+      const bareHandedPenalty = needsToolEfficiency && !agent.hasTool;
+      const effectiveNutrition = bareHandedPenalty ? Math.max(12, Math.round(p.nutrition * 0.55)) : p.nutrition;
+      agent.needs.hunger = Math.max(0, agent.needs.hunger - effectiveNutrition);
       agent.needs.thirst = Math.max(0, agent.needs.thirst - p.hydration);
-      agent.needs.energy = Math.min(100, agent.needs.energy + 6);
+      agent.needs.energy = bareHandedPenalty
+        ? Math.max(0, agent.needs.energy - 3)
+        : Math.min(100, agent.needs.energy + (needsToolEfficiency ? 8 : 6));
       return {
         consumed: true,
         sickened: false,
         nourished: true,
         hydrated: p.hydration > 0,
-        message: `${agent.name} ate directly from ${targetObj.label}.`,
+        message: bareHandedPenalty
+          ? `${agent.name} struggled bare-handed with ${targetObj.label} and salvaged a small bite.`
+          : `${agent.name} ate directly from ${targetObj.label}.`,
       };
     }
 
@@ -212,10 +222,13 @@ export function applyCombinationPhysics(
     };
   }
 
-  // 2. Hard flint/stone/tool + Dry Branch/Leaves/Dead Tree => Spark & Campfire
+  // 2. Hard flint/stone/tool + Dry Branch/Leaves/Dead Tree/Leaf Hollow => Spark & Campfire
   if (
     ((isHardKnappingMaterial(carried) || carried === 'stone_tool') &&
-      (targetObj.kind === 'branch' || targetObj.kind === 'dry_leaves' || targetObj.kind === 'dead_tree')) ||
+      (targetObj.kind === 'branch' ||
+        targetObj.kind === 'dry_leaves' ||
+        targetObj.kind === 'dead_tree' ||
+        targetObj.kind === 'leaf_shelter')) ||
     (isFlammableFuel(carried) && isHardKnappingTarget(targetObj.kind))
   ) {
     const nearbyFire = objects.find(
@@ -277,15 +290,20 @@ export function applyCombinationPhysics(
     };
   }
 
-  // 5. Fallen Log inspection/prying => hidden grubs or dry branch
+  // 5. Fallen Log inspection/prying => hidden grubs or dry branch (stone tool extracts cleanly)
   if (targetObj.kind === 'fallen_log' && targetObj.quantity > 0) {
     targetObj.quantity -= 1;
     if (targetObj.hiddenYield === 'grubs' || agent.needs.hunger > 45) {
-      agent.needs.hunger = Math.max(0, agent.needs.hunger - 24);
-      agent.needs.energy = Math.min(100, agent.needs.energy + 4);
+      const grubGain = agent.hasTool ? 28 : 12;
+      agent.needs.hunger = Math.max(0, agent.needs.hunger - grubGain);
+      agent.needs.energy = agent.hasTool
+        ? Math.min(100, agent.needs.energy + 4)
+        : Math.max(0, agent.needs.energy - 5);
       return {
         eventType: 'forage',
-        message: `${agent.name} pried open ${targetObj.label} and found nourishing bark grubs!`,
+        message: agent.hasTool
+          ? `${agent.name} pried open ${targetObj.label} with a stone tool and harvested rich bark grubs!`
+          : `${agent.name} scraped ${targetObj.label} bare-handed for a few small bark grubs.`,
       };
     }
     agent.carrying = 'branch';
@@ -417,21 +435,21 @@ export function applyWildlifeContactPhysics(
     }
 
     const baseEase =
-      animal.kind === 'prey_rabbit'
+      (animal.kind === 'prey_rabbit'
         ? 0.28
         : animal.kind === 'prey_deer'
           ? 0.24
           : animal.kind === 'prey_boar'
             ? 0.26
-            : 0.36;
-    const toolBonus = agent.hasTool ? 0.35 : 0;
+            : 0.36) * (agent.hasTool ? 1.0 : 0.55);
+    const toolBonus = agent.hasTool ? 0.38 : 0;
     const expBonus = Math.min(0.28, exp.trials * 0.07);
     const allyBonus = Math.min(0.45, allies.length * 0.22 + activeHunterAllies * 0.14);
     const rangePenalty = dist > 38 ? 0.22 : dist > 26 ? 0.08 : 0;
     const fatiguePenalty = agent.needs.energy < 25 || agent.health < 40 ? 0.15 : 0;
     const stealthBonus = agent.posture !== 'run' ? 0.1 : 0;
     const successProb = Math.max(
-      0.08,
+      0.06,
       Math.min(0.95, baseEase + toolBonus + expBonus + allyBonus + stealthBonus - rangePenalty - fatiguePenalty),
     );
     const roll = rng ? rng.next() : 0.45;
@@ -450,13 +468,13 @@ export function applyWildlifeContactPhysics(
       };
     }
 
-    agent.needs.energy = Math.max(0, agent.needs.energy - 6);
-    if (animal.kind === 'prey_boar' && !agent.hasTool && allies.length === 0 && dist <= 32) {
+    agent.needs.energy = Math.max(0, agent.needs.energy - (agent.hasTool ? 6 : 10));
+    if (!agent.hasTool && allies.length === 0 && dist <= 34 && (animal.kind === 'prey_boar' || animal.kind === 'prey_deer')) {
       agent.health = Math.max(0, agent.health - 9);
       agent.needs.safety = Math.max(0, agent.needs.safety - 14);
       return {
         outcome: 'mauled',
-        message: `${agent.name} tried tackling a ${animal.label.toLowerCase()} bare-handed and took a tusk bruise!`,
+        message: `${agent.name} tried tackling a ${animal.label.toLowerCase()} bare-handed without a tool and took a bruise!`,
         cooperatingPeerIds: [],
       };
     }

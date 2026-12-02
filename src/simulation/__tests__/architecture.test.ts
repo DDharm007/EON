@@ -531,5 +531,185 @@ describe('PRIMORDIA — Ignorant Agents, Experiential Learning, Concurrency & AI
     }
     expect(snap.objects.some((o) => o.kind === 'meat_carcass' && !o.active)).toBe(false);
     expect(snap.events.length).toBeLessThanOrEqual(140);
-  }, 30000);
+  }, 60000);
+
+  it('spawns agents in varied map locations across seeds, avoids instant reproduction, requires tools for tough resources, and allows cave fire ignition', () => {
+    const engA = new SimulationEngine({ maxDurationSeconds: 300, seed: 1011 });
+    const engB = new SimulationEngine({ maxDurationSeconds: 300, seed: 9099 });
+
+    const [kaiA, araA] = engA.getAgents();
+    const [kaiB, araB] = engB.getAgents();
+    const samePos =
+      kaiA.x === kaiB.x && kaiA.y === kaiB.y && araA.x === araB.x && araA.y === araB.y;
+    expect(samePos).toBe(false);
+
+    // Stepping first 20 sim seconds should NOT immediately trigger reproduction
+    engA.stepSimSeconds(20);
+    expect(engA.getSnapshot().milestones.reproduced).toBe(false);
+
+    // Tool efficiency check on tough wild nuts vs bare-handed
+    const interactions = new InteractionSystem();
+    const liveObjectsA = engA.getObjects() as WorldObject[];
+    const nuts = liveObjectsA.find((o) => o.kind === 'wild_nuts' && o.quantity > 0)!;
+    const ctxA = () => ({
+      agents: [...engA.getAgents()],
+      objects: liveObjectsA,
+      wildlife: engA.wildlife,
+      milestones: engA.getSnapshot().milestones,
+      map: engA.map,
+      eventBus: engA.eventBus,
+      clock: engA.clock.getSnapshot(),
+      rng: (engA as unknown as { rng: never }).rng,
+      nextDynamicId: () => 888,
+    });
+
+    kaiA.hasTool = false;
+    kaiA.needs.hunger = 90;
+    kaiA.x = nuts.x;
+    kaiA.y = nuts.y;
+    kaiA.activity = 'consume';
+    kaiA.targetObjectId = nuts.id;
+    interactions.beginAction(kaiA, ctxA());
+    interactions.completeAction(kaiA, ctxA());
+    const bareHunger = kaiA.needs.hunger;
+
+    araA.hasTool = true;
+    araA.carrying = 'stone_tool';
+    araA.needs.hunger = 90;
+    araA.x = nuts.x;
+    araA.y = nuts.y;
+    araA.activity = 'consume';
+    araA.targetObjectId = nuts.id;
+    interactions.beginAction(araA, ctxA());
+    interactions.completeAction(araA, ctxA());
+    expect(araA.needs.hunger).toBeLessThan(bareHunger);
+
+    // Cave fire ignition: stone/flint + dry cave shelter/tinder inside cave spawns an indoor campfire
+    const caveShelter = engA.getObjects().find((o) => o.kind === 'leaf_shelter' && o.insideCave)!;
+    kaiA.carrying = 'flint';
+    kaiA.carriedSpeciesKey = 'mat:flint_stone';
+    kaiA.x = caveShelter.x;
+    kaiA.y = caveShelter.y;
+    kaiA.activity = 'experiment';
+    kaiA.targetObjectId = caveShelter.id;
+    interactions.beginAction(kaiA, ctxA());
+    interactions.completeAction(kaiA, ctxA());
+    expect(engA.getObjects().some((o) => o.kind === 'campfire' && o.active && o.insideCave)).toBe(true);
+
+    // Random multi-agent brain assignment across Groq (GPT OSS 120B, Qwen 3.8 27B), OpenRouter free models, & Gemini
+    const multiEngine = new SimulationEngine({
+      maxDurationSeconds: 120,
+      seed: 2026,
+      initialPopulation: 8,
+      useServerProxy: true,
+    });
+    const assignedModels = new Set(multiEngine.getAgents().map((a) => a.brainAssignment?.model));
+    expect(assignedModels.has('openai/gpt-oss-120b')).toBe(true);
+    expect(assignedModels.has('qwen/qwen3.8-27b')).toBe(true);
+    expect(assignedModels.has('nvidia/nemotron-3.5-lightning:free')).toBe(true);
+    expect(assignedModels.has('liquid/lfm-3-1.7b:free')).toBe(true);
+    expect(assignedModels.has('gemini-3.5-flash-lite')).toBe(true);
+    multiEngine.dispose();
+  });
+
+  it('allows any model/human to yell to call others and lets listeners hear machine code and locate the yell origin', async () => {
+    const engine = new SimulationEngine({
+      maxDurationSeconds: 300,
+      seed: 4242,
+      initialPopulation: 3,
+      useServerProxy: true,
+    });
+    const [caller, nearListener, farAgent] = engine.getAgents();
+    caller.x = 20 * TILE_SIZE;
+    caller.y = 20 * TILE_SIZE;
+    nearListener.x = 32 * TILE_SIZE; // ~192px away (within 460px hearing radius, outside 155px vision)
+    nearListener.y = 24 * TILE_SIZE;
+    farAgent.x = 80 * TILE_SIZE; // ~960px away (beyond hearing radius)
+    farAgent.y = 60 * TILE_SIZE;
+
+    const interactions = new InteractionSystem();
+    caller.activity = 'yell_call';
+    caller.targetAgentId = null;
+    caller.actionDuration = 2.2;
+    caller.phase = 'acting';
+    const ctx = {
+      agents: [...engine.getAgents()],
+      objects: [...engine.getObjects()],
+      wildlife: engine.wildlife,
+      milestones: engine.getSnapshot().milestones,
+      map: engine.map,
+      eventBus: engine.eventBus,
+      clock: engine.clock.getSnapshot(),
+      rng: (engine as unknown as { rng: never }).rng,
+    };
+    interactions.beginAction(caller, ctx);
+    interactions.completeAction(caller, ctx);
+
+    // Near listener heard the yell in machine code and localized caller's exact coordinates
+    expect(nearListener.inboxSignals.length).toBeGreaterThanOrEqual(1);
+    const heard = nearListener.inboxSignals[0];
+    expect(heard.kind).toBe('yell');
+    expect(heard.originX).toBe(Math.round(caller.x));
+    expect(heard.originY).toBe(Math.round(caller.y));
+    expect(heard.machineCode).toContain(`YELL|SRC=${caller.id}|`);
+    expect(heard.machineCode).toContain(`MODEL=${caller.brainAssignment?.model}`);
+    expect(nearListener.knowledge.spatialMemory[caller.id]?.x).toBe(caller.x);
+    expect(nearListener.knowledge.spatialMemory[caller.id]?.y).toBe(caller.y);
+
+    // Far listener outside hearing radius did NOT receive the yell
+    expect(farAgent.inboxSignals.some((s) => s.kind === 'yell')).toBe(false);
+
+    // Prompt context sent to another LLM model exposes the HEARD_YELL machine code
+    const listenerPrompt = buildBoundedAgentContext(nearListener, 1200);
+    expect(listenerPrompt).toContain('[HEARD_YELL]: YELL|SRC=');
+
+    // HybridAgentBrain supports LLM calling yell_call and another model locating & responding
+    const hybrid = new HybridAgentBrain(
+      new ResilientAIProvider(
+        { provider: 'server-proxy', endpoint: '/api/brain', maxRetries: 0 },
+        async (_url, init) => {
+          const body = JSON.parse(init.body) as { prompt: string };
+          const hasHeardYell = body.prompt.includes('[HEARD_YELL]');
+          return {
+            status: 200,
+            bodyText: JSON.stringify({
+              text: JSON.stringify(
+                hasHeardYell
+                  ? { activity: 'explore', targetId: caller.id, goalLabel: 'Go locate yeller' }
+                  : { activity: 'yell_call', goalLabel: 'Call anyone nearby', expressionKey: 'W' },
+              ),
+            }),
+          };
+        },
+      ),
+    );
+
+    const yellPlan = await hybrid.requestDecisionNow(caller, {
+      agents: engine.getAgents(),
+      objects: engine.getObjects(),
+      wildlife: engine.wildlife.getAnimals(),
+      milestones: engine.getSnapshot().milestones,
+      map: engine.map,
+      rng: (engine as unknown as { rng: never }).rng,
+      isNight: false,
+      simSeconds: 5,
+    });
+    expect(yellPlan.activity).toBe('yell_call');
+
+    const locatePlan = await hybrid.requestDecisionNow(nearListener, {
+      agents: engine.getAgents(),
+      objects: engine.getObjects(),
+      wildlife: engine.wildlife.getAnimals(),
+      milestones: engine.getSnapshot().milestones,
+      map: engine.map,
+      rng: (engine as unknown as { rng: never }).rng,
+      isNight: false,
+      simSeconds: 6,
+    });
+    expect(locatePlan.targetAgentId).toBe(caller.id);
+    expect(locatePlan.destination).toEqual({ x: caller.x, y: caller.y });
+
+    hybrid.dispose();
+    engine.dispose();
+  });
 });

@@ -101,7 +101,7 @@ export class EmergentAgentBrain implements IAgentBrain {
     const candidates: ScoredCandidate[] = [];
 
     const addCandidate = (score: number, plan: AgentPlan) => {
-      candidates.push({ score: score + rng.range(0, 3.5), plan });
+      candidates.push({ score: score + rng.range(0, 4.5), plan });
     };
 
     // Helper: score an (action, speciesKey) pair using ONLY this agent's learned beliefs + curiosity
@@ -189,11 +189,18 @@ export class EmergentAgentBrain implements IAgentBrain {
         duration: rng.range(2.2, 3.0),
       });
 
-      // Ability to drop an item if carrying something unproductive or wanting free hands
+      // Ability to drop an item only after tasting AND testing it, or when desperate for food/water
       const consumeBelief = getBelief(agent, 'consume', carriedKey);
       const seemsInedible = consumeBelief && consumeBelief.avgHungerDelta > -5 && consumeBelief.avgThirstDelta > -5;
-      if (seemsInedible && agent.carrying !== 'stone_tool') {
-        addCandidate(10 + urg.curiosity * 8, {
+      const hasExperimentedWithCarried = Object.values(knowledge.beliefs).some(
+        (b) => b.action === 'experiment' && b.speciesKey.includes(carriedKey),
+      );
+      if (
+        seemsInedible &&
+        agent.carrying !== 'stone_tool' &&
+        (hasExperimentedWithCarried || urg.hunger > 0.5 || urg.thirst > 0.5)
+      ) {
+        addCandidate(8 + urg.curiosity * 6, {
           activity: 'drop_item',
           goalLabel: `Set down ${agent.carrying}`,
           targetSpeciesKey: carriedKey,
@@ -280,7 +287,8 @@ export class EmergentAgentBrain implements IAgentBrain {
         // B) Taste / consume / drink directly from perceived object
         const consumeScore =
           scoreLearnedAndCuriosity('consume', mem.speciesKey, 1.05, 2) +
-          (urg.hunger > 0.38 || urg.thirst > 0.38 ? (urg.hunger + urg.thirst) * 10 : 0) -
+          (urg.hunger >= 0.45 ? urg.hunger * 30 : 0) +
+          (urg.thirst >= 0.45 ? urg.thirst * 32 : 0) -
           dPen -
           recentPen * 0.5;
         addCandidate(consumeScore, {
@@ -292,10 +300,42 @@ export class EmergentAgentBrain implements IAgentBrain {
           duration: rng.range(2.4, 3.4),
         });
 
+        const caveHasFire =
+          agent.inCave &&
+          rememberedEntries.some(
+            (r) =>
+              r.category === 'object' &&
+              r.speciesKey === 'env:fire' &&
+              Math.hypot(r.x - agent.x, r.y - agent.y) < 160,
+          );
+        const needCaveFireWarmth = agent.inCave && !caveHasFire;
+        const canPrioritizeCraft =
+          urg.hunger < 0.55 && urg.thirst < 0.55 && urg.safety < 0.45 && urg.energy < 0.6;
+
         // C) Pick up portable objects (if hands empty or holding stone_tool)
         if (!agent.carrying || agent.carrying === 'stone_tool') {
+          const toolCuriosityBoost =
+            canPrioritizeCraft &&
+            !agent.hasTool &&
+            (liveObj?.kind === 'stone' || liveObj?.kind === 'flint_deposit' || liveObj?.kind === 'animal_bones')
+              ? 5 * personality.experimentWeight
+              : 0;
+          const caveTinderBoost =
+            needCaveFireWarmth &&
+            urg.hunger < 0.65 &&
+            urg.thirst < 0.65 &&
+            (liveObj?.kind === 'branch' ||
+              liveObj?.kind === 'dry_leaves' ||
+              liveObj?.kind === 'stone' ||
+              liveObj?.kind === 'flint_deposit')
+              ? 7 + urg.safety * 8
+              : 0;
           const pickScore =
-            scoreLearnedAndCuriosity('pick_up', mem.speciesKey, 0.75, 0.5) - dPen - recentPen;
+            scoreLearnedAndCuriosity('pick_up', mem.speciesKey, 0.8, 0.5) +
+            toolCuriosityBoost +
+            caveTinderBoost -
+            dPen -
+            recentPen;
           addCandidate(pickScore, {
             activity: 'pick_up',
             goalLabel: `Pick up ${mem.label}`,
@@ -306,19 +346,43 @@ export class EmergentAgentBrain implements IAgentBrain {
           });
         }
 
-        // D) Experiment: combine carried item with this object (or pry open logs bare-handed)
-        if (agent.carrying || liveObj?.kind === 'fallen_log') {
+        // D) Experiment: combine carried item with this object (or strike stones/pry logs bare-handed)
+        const canStrikeOrProbeBareHanded =
+          !agent.hasTool &&
+          (liveObj?.kind === 'stone' ||
+            liveObj?.kind === 'flint_deposit' ||
+            liveObj?.kind === 'large_rock');
+        if (agent.carrying || liveObj?.kind === 'fallen_log' || canStrikeOrProbeBareHanded) {
           const carriedPart = agent.carriedSpeciesKey ?? agent.carrying ?? 'hands';
           const expKey = `${mem.speciesKey}+${carriedPart}`;
+          const toolSeekBonus = canPrioritizeCraft && !agent.hasTool ? 4 * personality.experimentWeight : 0;
+          const caveFireNeedBonus =
+            needCaveFireWarmth &&
+            urg.hunger < 0.65 &&
+            urg.thirst < 0.65 &&
+            (agent.carrying === 'stone' ||
+              agent.carrying === 'flint' ||
+              agent.carrying === 'stone_tool' ||
+              agent.carrying === 'branch' ||
+              agent.carrying === 'leaves' ||
+              liveObj?.kind === 'branch' ||
+              liveObj?.kind === 'dry_leaves' ||
+              liveObj?.kind === 'leaf_shelter' ||
+              liveObj?.kind === 'stone' ||
+              liveObj?.kind === 'flint_deposit')
+              ? (world.isNight || weather === 'storm' || weather === 'rain' ? 14 : 8) + urg.safety * 12
+              : 0;
           const expScore =
-            scoreLearnedAndCuriosity('experiment', expKey, 0.9 * personality.experimentWeight, 1) -
+            scoreLearnedAndCuriosity('experiment', expKey, 1.0 * personality.experimentWeight, 1) +
+            toolSeekBonus +
+            caveFireNeedBonus -
             dPen -
             recentPen;
           addCandidate(expScore, {
             activity: 'experiment',
             goalLabel: agent.carrying
               ? `Experiment with ${agent.carrying} & ${mem.label}`
-              : `Probe inside ${mem.label}`,
+              : `Test ${mem.label}`,
             targetObjectId: mem.id,
             targetSpeciesKey: expKey,
             destination: dest,
@@ -451,11 +515,12 @@ export class EmergentAgentBrain implements IAgentBrain {
         const py = isCurrentlyPerceived ? peer.y : mem.y;
         const trust = knowledge.peerTrust[peer.id] ?? 0;
 
-        // A) Vocalize / gesture toward peer
+        // A) Vocalize / gesture toward peer (emerges naturally as social need drops or trust builds)
+        const socialNeedDrive = Math.max(0, urg.social - 0.35) * 32 * personality.socialWeight;
         const vocScore =
-          scoreLearnedAndCuriosity('vocalize', mem.speciesKey, 0.85 * personality.socialWeight) +
-          urg.social * 36 * personality.socialWeight +
-          trust * 10 -
+          scoreLearnedAndCuriosity('vocalize', mem.speciesKey, 0.55 * personality.socialWeight) +
+          socialNeedDrive +
+          trust * 8 -
           dPen * 0.8 -
           recentPen * 0.5;
         addCandidate(vocScore, {
@@ -510,8 +575,11 @@ export class EmergentAgentBrain implements IAgentBrain {
           });
         }
 
-        // D) Emergent pair-bonding / reproduction when mature, healthy, fed, and mutual trust has developed
+        // D) Emergent pair-bonding / reproduction only after both agents have explored survival,
+        // built genuine mutual trust, and are healthy, fed, and safe
         const mutualTrust = Math.min(trust, peer.knowledge.peerTrust[agent.id] ?? 0);
+        const selfBeliefCount = Object.keys(knowledge.beliefs).length;
+        const peerBeliefCount = Object.keys(peer.knowledge.beliefs).length;
         if (
           agent.ageScale >= 0.85 &&
           peer.ageScale >= 0.85 &&
@@ -521,12 +589,17 @@ export class EmergentAgentBrain implements IAgentBrain {
           agent.gestationTimer <= 0 &&
           peer.gestationTimer <= 0 &&
           world.agents.length < 10 &&
-          mutualTrust >= 0.3 &&
-          urg.hunger < 0.7 &&
-          urg.thirst < 0.7 &&
-          urg.energy < 0.65
+          mutualTrust >= 0.38 &&
+          selfBeliefCount >= 2 &&
+          peerBeliefCount >= 2 &&
+          agent.health >= 70 &&
+          peer.health >= 70 &&
+          urg.safety < 0.5 &&
+          urg.hunger < 0.6 &&
+          urg.thirst < 0.6 &&
+          urg.energy < 0.6
         ) {
-          addCandidate(24 + mutualTrust * 36 + urg.social * 18, {
+          addCandidate(18 + mutualTrust * 26 + urg.social * 14, {
             activity: 'reproduce',
             goalLabel: `Bond with ${peer.name}`,
             targetAgentId: peer.id,
@@ -538,7 +611,53 @@ export class EmergentAgentBrain implements IAgentBrain {
       }
     }
 
-    // 5. Explore unfamiliar territory (baseline curiosity drive when no known urgent target dominates)
+    // 5. Yell across the valley to call anyone (when isolated or alarmed) & locate heard yells
+    const nearbyPeerCount = world.agents.filter(
+      (other) => other.id !== agent.id && Math.hypot(other.x - agent.x, other.y - agent.y) < 95,
+    ).length;
+    if (
+      nearbyPeerCount === 0 &&
+      !agent.recentTargets.includes('self:yell') &&
+      urg.hunger < 0.72 &&
+      urg.thirst < 0.72 &&
+      (urg.social > 0.36 || urg.safety > 0.52)
+    ) {
+      const yellScore =
+        (urg.social > 0.42 ? 11 + urg.social * 20 : 8) * personality.socialWeight +
+        (urg.safety > 0.52 ? 10 : 0);
+      addCandidate(yellScore, {
+        activity: 'yell_call',
+        goalLabel: urg.safety > 0.52 ? 'Yell for help!' : 'Yell to call anyone',
+        targetSpeciesKey: 'agent:hominin',
+        destination: { x: agent.x, y: agent.y },
+        duration: 2.2,
+      });
+    }
+
+    for (const sig of agent.inboxSignals) {
+      if (sig.kind !== 'yell' || sig.originX === undefined || sig.originY === undefined) continue;
+      if (now - sig.simSeconds > 28) continue;
+      if (agent.recentTargets.includes(sig.fromId)) continue;
+      const caller = world.agents.find((a) => a.id === sig.fromId);
+      if (!caller || caller.posture === 'sleep') continue;
+      const sigDist = Math.hypot(sig.originX - agent.x, sig.originY - agent.y);
+      if (sigDist < 52) continue;
+
+      const dPen = distancePenalty(agent.x, agent.y, sig.originX, sig.originY);
+      const helpBonus = sig.decision.action === 'A' && agent.hasTool ? 12 : 0;
+      const respondScore =
+        16 + urg.social * 22 * personality.socialWeight + helpBonus - dPen * 0.45;
+      addCandidate(respondScore, {
+        activity: 'vocalize',
+        goalLabel: `Locate yell from ${sig.fromName} (${sig.bearing ?? 'nearby'})`,
+        targetAgentId: sig.fromId,
+        targetSpeciesKey: 'agent:hominin',
+        destination: { x: sig.originX, y: sig.originY },
+        duration: rng.range(2.6, 3.6),
+      });
+    }
+
+    // 6. Explore unfamiliar territory (baseline curiosity drive when no known urgent target dominates)
     const exploreDest = this.pickExploreDestination(agent, world.map, rng, rememberedEntries);
     const exploreScore =
       (9 + urg.curiosity * 11 + (rememberedEntries.length === 0 ? 16 : 0)) *
@@ -628,9 +747,10 @@ export class EmergentAgentBrain implements IAgentBrain {
     let bestPoint: WorldPoint | null = null;
     let bestScore = -Infinity;
 
+    const urgentForageRoam = agent.needs.thirst > 50 || agent.needs.hunger > 50;
     for (let attempt = 0; attempt < 28; attempt++) {
       const angle = rng.range(0, Math.PI * 2);
-      const radius = rng.range(90, 320);
+      const radius = urgentForageRoam ? rng.range(130, 420) : rng.range(90, 320);
       const wx = agent.x + Math.cos(angle) * radius;
       const wy = agent.y + Math.sin(angle) * radius;
       const tile = map.worldToTile(wx, wy);

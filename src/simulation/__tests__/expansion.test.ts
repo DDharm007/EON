@@ -6,7 +6,7 @@ import { BiomeType, WorldObject } from '../types';
 import { MAP_HEIGHT, MAP_WIDTH, TILE_SIZE, WORLD_HEIGHT_PX, WORLD_WIDTH_PX } from '../world/WorldMap';
 import { getObjectDepletionState } from '../world/WorldObjects';
 import { computeDayPhase } from '../world/WeatherSystem';
-import { minimapPointToWorld, worldRectToMinimap } from '../../ui/minimapMath';
+import { minimapPointToWorld, worldRectToMinimap } from '../../../frontend/src/ui/minimapMath';
 
 describe('PRIMORDIA — World Expansion, Ecology, Epistemic Isolation & UI Sync', () => {
   it('generates an expanded 112x80 prehistoric world with diverse blended biomes, two caves, shallow fords, and ecological placement', () => {

@@ -131,7 +131,7 @@ export const onRequest = async (context: { request: Request; env: Env }): Promis
     }
 
     if (provider === 'gemini' && env.GEMINI_API_KEY) {
-      const targetModel = model || 'gemini-2.5-flash-lite';
+      const targetModel = model || 'gemini-3.5-flash-lite';
       const isGemma = targetModel.toLowerCase().startsWith('gemma');
       const r = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
@@ -148,7 +148,7 @@ export const onRequest = async (context: { request: Request; env: Env }): Promis
             ],
             generationConfig: {
               temperature: 0.7,
-              maxOutputTokens: 320,
+              maxOutputTokens: 450,
               ...(isGemma ? {} : { responseMimeType: 'application/json' }),
             },
           }),
@@ -164,7 +164,7 @@ export const onRequest = async (context: { request: Request; env: Env }): Promis
     }
 
     if (provider === 'groq' && env.GROQ_API_KEY) {
-      const targetModel = model || 'llama-3.3-70b-versatile';
+      const targetModel = model || 'openai/gpt-oss-120b';
       const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: { ...jsonHeaders, Authorization: `Bearer ${env.GROQ_API_KEY}` },
@@ -175,7 +175,7 @@ export const onRequest = async (context: { request: Request; env: Env }): Promis
             { role: 'user', content: prompt },
           ],
           temperature: 0.7,
-          max_tokens: 320,
+          max_tokens: 450,
         }),
       });
       if (!r.ok) {
@@ -188,7 +188,7 @@ export const onRequest = async (context: { request: Request; env: Env }): Promis
     }
 
     if (provider === 'openrouter' && env.OPENROUTER_API_KEY) {
-      const targetModel = model || 'google/gemma-3-27b-it:free';
+      const targetModel = model || 'nvidia/nemotron-3.5-lightning:free';
       const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { ...jsonHeaders, Authorization: `Bearer ${env.OPENROUTER_API_KEY}` },
@@ -199,7 +199,7 @@ export const onRequest = async (context: { request: Request; env: Env }): Promis
             { role: 'user', content: prompt },
           ],
           temperature: 0.7,
-          max_tokens: 320,
+          max_tokens: 450,
         }),
       });
       if (!r.ok) {

@@ -33,15 +33,23 @@ export function updateAgentNeeds(
   let shelterRecovery = 6.8;
   for (const obj of objects) {
     if (!obj.active) continue;
-    const d = Math.hypot(obj.x - agent.x, obj.y - agent.y);
+    const dx = obj.x - agent.x;
+    const dy = obj.y - agent.y;
+    if (dx > 85 || dx < -85 || dy > 85 || dy < -85) {
+      if (obj.id === agent.targetObjectId && obj.physical.restRecovery > 0) {
+        shelterRecovery = obj.physical.restRecovery;
+      }
+      continue;
+    }
+    const d2 = dx * dx + dy * dy;
     if (obj.kind === 'campfire' && (obj.fuel ?? 0) > 0) {
-      if (d < 85) nearFireWarmth = true;
-      if (d < 10) scorchedByFire = true;
-    } else if ((obj.kind === 'leaf_shelter' || obj.kind === 'cave_shelter') && d < 36) {
+      if (d2 < 85 * 85) nearFireWarmth = true;
+      if (d2 < 10 * 10) scorchedByFire = true;
+    } else if ((obj.kind === 'leaf_shelter' || obj.kind === 'cave_shelter') && d2 < 36 * 36) {
       nearBuiltShelter = true;
     } else if (
       (obj.kind === 'banyan_tree' || obj.kind === 'tree' || obj.kind === 'fruit_tree') &&
-      d < 52
+      d2 < 52 * 52
     ) {
       underTreeCanopy = true;
     }
@@ -101,6 +109,7 @@ export function updateAgentNeeds(
   if (
     (agent.activity === 'socialize' ||
       agent.activity === 'vocalize' ||
+      agent.activity === 'yell_call' ||
       agent.activity === 'give_item' ||
       agent.activity === 'share_food' ||
       agent.activity === 'reproduce') &&
@@ -116,10 +125,13 @@ export function updateAgentNeeds(
   // Physical environmental safety effects: shelter enclosure, fire warmth/light, peer company, weather, predators
   const inShelter = agent.inCave;
   let safetyDelta = 0;
-  if (inShelter) safetyDelta += 2.2;
+  if (inShelter) safetyDelta += nearFireWarmth ? 2.6 : isNight ? 1.1 : 1.7;
   if (nearBuiltShelter && !inShelter) safetyDelta += 1.4;
   if (onHighGround && !inShelter) safetyDelta += 0.7;
   if (nearFireWarmth) safetyDelta += 2.4;
+  if (inShelter && !nearFireWarmth && (isNight || weather === 'storm')) {
+    safetyDelta -= 0.45 * agent.personality.cautionWeight;
+  }
   if (underTreeCanopy && !inShelter) safetyDelta += 0.35;
   if (nearbyPeers > 0) safetyDelta += 0.9;
   if (agent.hasTool) safetyDelta += 0.4;
@@ -226,6 +238,8 @@ export function deriveExpressionKey(agent: AgentState): ProtoKey {
     case 'socialize':
     case 'vocalize':
       return n.social > 60 && n.curiosity > 50 ? 'J' : 'W';
+    case 'yell_call':
+      return n.safety < 35 ? 'A' : 'W';
     case 'observe_peer':
       return 'O';
     case 'inspect_stone':

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "build:backend": "node scripts/build-backend.mjs",
+    "backend:start": "node scripts/build-backend.mjs && node dist-backend/server.mjs",
     "sim:run": "node scripts/build-backend.mjs && node dist-backend/runExperiment.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

@@ -10,7 +10,7 @@ import {
 } from '../ai/AgentMemory';
 import { EmergentAgentBrain, IAgentBrain } from '../ai/AgentBrain';
 import { readAIProviderConfigFromEnv, ResilientAIProvider } from '../ai/AIProvider';
-import { DEFAULT_PREHISTORIC_BRAIN_POOL, HybridAgentBrain } from '../ai/HybridAgentBrain';
+import { ACTIVE_MULTI_BRAIN_POOL, HybridAgentBrain } from '../ai/HybridAgentBrain';
 import {
   deriveBaselineExpression,
   mapProtoToLegacyExpression,
@@ -85,6 +85,7 @@ export class SimulationEngine {
   private nextTemplateIndex = 0;
   private nextUniqueOffspringSeq = 1;
   private usedAgentIds = new Set<string>();
+  private shuffledBrainPool: AgentBrainAssignment[] = [];
   private config: SimulationConfig;
 
   constructor(
@@ -108,7 +109,7 @@ export class SimulationEngine {
             new ResilientAIProvider({
               provider: 'server-proxy',
               upstreamProvider: 'gemini',
-              model: 'gemini-2.5-flash-lite',
+              model: 'gemini-3.5-flash-lite',
               endpoint: config.aiEndpoint ?? '/api/brain',
             }),
           )
@@ -183,10 +184,27 @@ export class SimulationEngine {
       (configuredBrains && configuredBrains.length > 0
         ? configuredBrains[idx % configuredBrains.length]
         : this.config.useServerProxy
-          ? DEFAULT_PREHISTORIC_BRAIN_POOL[idx % DEFAULT_PREHISTORIC_BRAIN_POOL.length]
+          ? (this.shuffledBrainPool.length > 0
+              ? this.shuffledBrainPool[idx % this.shuffledBrainPool.length]
+              : this.rng.pick(ACTIVE_MULTI_BRAIN_POOL))
           : undefined);
 
     this.usedAgentIds.add(def.id);
+
+    const jitterNeed = (base: number, span: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, Math.round(base + this.rng.range(-span, span))));
+
+    const initialNeeds =
+      generation === 1
+        ? {
+            hunger: jitterNeed(def.initialNeeds.hunger, 6, 20, 44),
+            thirst: jitterNeed(def.initialNeeds.thirst, 6, 20, 42),
+            energy: jitterNeed(def.initialNeeds.energy, 5, 78, 95),
+            safety: jitterNeed(def.initialNeeds.safety, 5, 68, 88),
+            social: jitterNeed(def.initialNeeds.social, 8, 44, 68),
+            curiosity: jitterNeed(def.initialNeeds.curiosity, 8, 54, 84),
+          }
+        : { ...def.initialNeeds };
 
     return {
       id: def.id,
@@ -203,7 +221,7 @@ export class SimulationEngine {
       maxLifespanSeconds,
       damageCooldown: 0,
       gestationTimer: 0,
-      reproduceCooldown: generation > 1 ? 65 : 0,
+      reproduceCooldown: generation > 1 ? 65 : this.rng.range(45, 75),
       personality: { ...def.personality },
       visual: { ...def.visual },
       x,
@@ -212,7 +230,7 @@ export class SimulationEngine {
       vy: 0,
       walkSpeed: def.walkSpeed,
       runSpeed: def.runSpeed,
-      facing: idx % 2 === 0 ? 'right' : 'left',
+      facing: this.rng.chance(0.5) ? 'right' : 'left',
       posture: 'idle',
       expression: mapProtoToLegacyExpression(expKey),
       expressionKey: expKey,
@@ -220,7 +238,7 @@ export class SimulationEngine {
       gesture: 'none',
       carrying: null,
       carriedSpeciesKey: null,
-      needs: { ...def.initialNeeds },
+      needs: initialNeeds,
       activity: 'idle',
       activityLabel: 'Unfamiliar with surroundings',
       goalLabel: 'Perceive & learn',
@@ -233,7 +251,7 @@ export class SimulationEngine {
       pathIndex: 0,
       actionTimer: 0,
       actionDuration: 2,
-      decisionCooldown: 0.25 + idx * 0.2,
+      decisionCooldown: this.rng.range(0.15, 0.95),
       reactionTimer: 0,
       speechText: null,
       speechQuantity: null,
@@ -271,27 +289,75 @@ export class SimulationEngine {
     }
   }
 
+  private pickVariedSpawnPoint(
+    fallbackTile: { x: number; y: number },
+    placed: Array<{ x: number; y: number }>,
+    idx: number,
+  ): { x: number; y: number } {
+    const clearingAnchor = this.pathfinder.findNearestWalkableTile(24, 23) ?? fallbackTile;
+    const clearingCenter = this.map.tileToWorldCenter(clearingAnchor.x, clearingAnchor.y);
+    const predators = this.wildlife.getAnimals().filter((w) => w.role === 'predator');
+    const anchor = placed[0];
+    const minSep = idx <= 1 ? 96 : 40;
+
+    for (let attempt = 0; attempt < 140; attempt++) {
+      const tx = this.rng.int(4, this.map.width - 5);
+      const ty = this.rng.int(7, this.map.height - 5);
+      if (!this.map.isWalkable(tx, ty)) continue;
+      const tileType = this.map.getTile(tx, ty);
+      if (tileType === 'SHALLOW_WATER' || tileType === 'WATER') continue;
+
+      const pt = this.map.tileToWorldCenter(tx, ty);
+      if (placed.some((p) => Math.hypot(p.x - pt.x, p.y - pt.y) < minSep)) continue;
+      if (anchor && attempt < 100 && Math.hypot(pt.x - anchor.x, pt.y - anchor.y) > 360) continue;
+      if (predators.some((p) => Math.hypot(p.x - pt.x, p.y - pt.y) < 220)) continue;
+      if (this.pathfinder.findPath(pt, clearingCenter).length === 0) continue;
+
+      return pt;
+    }
+
+    const safeTile = this.map.isWalkable(fallbackTile.x, fallbackTile.y)
+      ? fallbackTile
+      : this.pathfinder.findNearestWalkableTile(fallbackTile.x, fallbackTile.y) ?? { x: 22, y: 23 };
+    return {
+      x: safeTile.x * TILE_SIZE + TILE_SIZE / 2,
+      y: safeTile.y * TILE_SIZE + TILE_SIZE / 2,
+    };
+  }
+
+  private buildShuffledBrainPool(): AgentBrainAssignment[] {
+    const brainRng = new SeededRandom(this.config.seed + 7919);
+    const pool = ACTIVE_MULTI_BRAIN_POOL.map((b) => ({ ...b }));
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = brainRng.int(0, i);
+      const tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    return pool;
+  }
+
   private spawnInitialAgents(): AgentState[] {
     this.nextTemplateIndex = 0;
     this.nextUniqueOffspringSeq = 1;
     this.usedAgentIds.clear();
+    this.shuffledBrainPool = this.buildShuffledBrainPool();
     const pool: Array<CharacterDefinition & { visualTemplateId?: string }> = [
       ...FOUNDING_PAIR,
       ...OFFSPRING_TEMPLATES,
       ...EXTRA_INDIVIDUAL_TEMPLATES,
     ];
     const count = Math.max(1, Math.min(pool.length, this.config.initialPopulation ?? 2));
+    const placed: Array<{ x: number; y: number }> = [];
+
     return pool.slice(0, count).map((def, idx) => {
-      const safeTile = this.map.isWalkable(def.spawnTile.x, def.spawnTile.y)
-        ? def.spawnTile
-        : this.pathfinder.findNearestWalkableTile(def.spawnTile.x, def.spawnTile.y) ?? { x: 22, y: 23 };
-      const x = safeTile.x * TILE_SIZE + TILE_SIZE / 2;
-      const y = safeTile.y * TILE_SIZE + TILE_SIZE / 2;
+      const spawnPt = this.pickVariedSpawnPoint(def.spawnTile, placed, idx);
+      placed.push(spawnPt);
       const maxLifespan = 2400 + (idx % 4) * 180;
       return this.createAgentFromDef(
         def,
-        x,
-        y,
+        spawnPt.x,
+        spawnPt.y,
         1,
         1.0,
         180,
@@ -329,6 +395,13 @@ export class SimulationEngine {
     const fatherId = mother.gestationPartnerId ?? null;
     mother.gestationPartnerId = null;
 
+    const childBrain =
+      this.config.agentBrains && this.config.agentBrains.length > 0
+        ? this.config.agentBrains[this.agents.length % this.config.agentBrains.length]
+        : this.config.useServerProxy
+          ? this.rng.pick(ACTIVE_MULTI_BRAIN_POOL)
+          : mother.brainAssignment;
+
     const child = this.createAgentFromDef(
       { ...template, id: uniqueId, code: uniqueCode },
       sx,
@@ -339,7 +412,7 @@ export class SimulationEngine {
       1150,
       this.agents.length,
       template.id,
-      mother.brainAssignment,
+      childBrain,
       { motherId: mother.id, fatherId, createdAtSimSeconds: clockSnap.elapsedSimSeconds },
     );
     this.agents.push(child);
@@ -693,6 +766,7 @@ export class SimulationEngine {
           eventBus: this.eventBus,
           clock: clockSnap,
           rng: this.rng,
+          weather: curWeather,
           nextDynamicId: () => this.nextDynamicObjId++,
           onCommunication: this.recordCommunication,
           onActionLifecycle: this.handleActionLifecycle,
@@ -708,6 +782,7 @@ export class SimulationEngine {
             eventBus: this.eventBus,
             clock: clockSnap,
             rng: this.rng,
+            weather: curWeather,
             nextDynamicId: () => this.nextDynamicObjId++,
             onCommunication: this.recordCommunication,
             onActionLifecycle: this.handleActionLifecycle,
@@ -879,6 +954,7 @@ export class SimulationEngine {
       eventBus: this.eventBus,
       clock: clockSnap,
       rng: this.rng,
+      weather: this.weather.getKind(),
       nextDynamicId: () => this.nextDynamicObjId++,
       onCommunication: this.recordCommunication,
       onActionLifecycle: this.handleActionLifecycle,
@@ -994,7 +1070,7 @@ export class SimulationEngine {
     this.clock.setSpeed(speed);
   }
 
-  reset(maxDurationSeconds?: number): void {
+  reset(maxDurationSeconds?: number, nextSeed?: number): void {
     this.accumulator = 0;
     this.ambientEventTimer = 22;
     this.respawnCheckTimer = 0;
@@ -1002,7 +1078,10 @@ export class SimulationEngine {
     this.nextDynamicObjId = 1;
     this.nextCommId = 1;
     this.communicationLog = [];
-    this.rng = new SeededRandom(this.config.seed);
+    for (const ag of this.agents) {
+      this.brain.forgetAgent?.(ag.id);
+    }
+    this.rng = new SeededRandom(nextSeed ?? this.config.seed);
     this.clock.reset(maxDurationSeconds);
     this.eventBus.clear();
     this.map.recomputeBaseWalkability();

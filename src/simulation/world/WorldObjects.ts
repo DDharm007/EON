@@ -408,6 +408,43 @@ export function createInitialWorldObjects(map: WorldMap): WorldObject[] {
     }),
   );
 
+  // Natural cave tinder & flint seams inside both caverns so shelter dwellers can spark cave fires
+  placeEcological(
+    4,
+    ['cave_interior', 'cave_entrance'],
+    null,
+    3,
+    (tx, ty, idx, biome) =>
+      makeObject(`cave-leaves-${idx}`, 'dry_leaves', 'Dry Cave Tinder', tx, ty, {
+        speciesKey: 'mat:dry_leaves',
+        interactRadius: 24,
+        quantity: 2,
+        maxQuantity: 2,
+        regrowInterval: 55,
+        insideCave: map.isInCave(tx * TILE_SIZE + 8, ty * TILE_SIZE + 8),
+        biome,
+        variant: idx % 2,
+      }),
+  );
+
+  placeEcological(
+    3,
+    ['cave_interior'],
+    null,
+    3,
+    (tx, ty, idx, biome) =>
+      makeObject(`cave-flint-${idx}`, 'flint_deposit', 'Cavern Flint Seam', tx, ty, {
+        speciesKey: 'mat:flint_deposit',
+        interactRadius: 24,
+        quantity: 3,
+        maxQuantity: 3,
+        regrowInterval: 70,
+        insideCave: true,
+        biome,
+        variant: idx % 2,
+      }),
+  );
+
   // 1. Fruit-Bearing Trees (forest clearings, dense forest edges, woodland clearings)
   placeEcological(
     10,

@@ -290,9 +290,13 @@ function pruneBoundedSpatialMemory(knowledge: AgentKnowledgeState): void {
   const keys = Object.keys(knowledge.spatialMemory);
   if (keys.length <= MAX_SPATIAL_MEMORY) return;
 
-  keys.sort(
-    (a, b) => knowledge.spatialMemory[a].lastSeenSimTime - knowledge.spatialMemory[b].lastSeenSimTime,
-  );
+  // Preserve remembered water, shelter, and food landmarks longer than incidental sightings
+  keys.sort((a, b) => {
+    const aImportant = knowledge.rememberedPlaces[a] ? 1 : 0;
+    const bImportant = knowledge.rememberedPlaces[b] ? 1 : 0;
+    if (aImportant !== bImportant) return aImportant - bImportant;
+    return knowledge.spatialMemory[a].lastSeenSimTime - knowledge.spatialMemory[b].lastSeenSimTime;
+  });
   const removeCount = keys.length - MAX_SPATIAL_MEMORY;
   for (let i = 0; i < removeCount; i++) {
     delete knowledge.spatialMemory[keys[i]];
